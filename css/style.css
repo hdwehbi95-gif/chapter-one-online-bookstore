@@ -1,0 +1,176 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #f8f5ef;
+  color: #2f2924;
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.site-header {
+  background-color: #fffdf9;
+  border-bottom: 1px solid #ded6ca;
+  padding: 18px 0;
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: #6f3f2f;
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: bold;
+}
+
+.nav-list {
+  display: flex;
+  gap: 22px;
+  list-style: none;
+}
+
+.nav-list a:hover,
+.nav-list a.active {
+  color: #9a593f;
+}
+
+.hero {
+  background-color: #e9dfd1;
+  padding: 100px 0;
+  text-align: center;
+}
+
+.hero-content {
+  max-width: 760px;
+}
+
+.eyebrow,
+.book-category {
+  color: #9a593f;
+  font-size: 14px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3 {
+  font-family: Georgia, serif;
+}
+
+h1 {
+  font-size: 48px;
+  line-height: 1.2;
+  margin: 14px 0 20px;
+}
+
+.hero-text {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+.button {
+  display: inline-block;
+  background-color: #6f3f2f;
+  border-radius: 4px;
+  color: white;
+  padding: 12px 24px;
+}
+
+.button:hover {
+  background-color: #9a593f;
+}
+
+.featured-section {
+  padding: 70px 0;
+}
+
+.section-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.section-heading h2 {
+  font-size: 34px;
+}
+
+.book-grid {
+  display: flex;
+  justify-content: center;
+}
+
+.book-card {
+  background-color: #fffdf9;
+  border: 1px solid #ded6ca;
+  border-radius: 6px;
+  max-width: 280px;
+  overflow: hidden;
+}
+
+.book-cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #c8ab8f;
+  color: #5b392c;
+  height: 250px;
+}
+
+.book-info {
+  padding: 20px;
+}
+
+.book-info h3 {
+  font-size: 22px;
+  margin: 5px 0;
+}
+
+.site-footer {
+  background-color: #2f2924;
+  color: white;
+  padding: 24px 0;
+  text-align: center;
+}
+
+@media (max-width: 800px) {
+  .header-content,
+  .nav-list {
+    flex-direction: column;
+  }
+
+  .header-content {
+    gap: 15px;
+  }
+
+  .nav-list {
+    align-items: center;
+    gap: 10px;
+  }
+
+  h1 {
+    font-size: 36px;
+  }
+
+  .hero {
+    padding: 70px 0;
+  }
+}
