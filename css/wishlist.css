@@ -21,7 +21,8 @@
   font-size: 17px;
 }
 
-.wishlist-status {
+.wishlist-status,
+.wishlist-feedback {
   min-height: 1.6em;
   margin-bottom: 12px;
   text-align: center;
@@ -93,16 +94,28 @@
   margin-bottom: 18px;
 }
 
-.wishlist-remove {
-  background-color: #ffffff;
-  border: 2px solid #ff4f87;
+.wishlist-remove,
+.wishlist-toggle {
   border-radius: 22px;
-  color: #a70b46;
   cursor: pointer;
   font: inherit;
   font-weight: bold;
   margin-top: auto;
   padding: 9px 14px;
+}
+
+.wishlist-remove {
+  background-color: #ffffff;
+  border: 2px solid #ff4f87;
+  color: #a70b46;
+}
+
+.wishlist-toggle {
+  background-color: #00aeb5;
+  border: 2px solid #17123b;
+  color: #ffffff;
+  margin-top: 14px;
+  width: 100%;
 }
 
 .wishlist-remove:hover,
@@ -111,7 +124,14 @@
   color: #ffffff;
 }
 
+.wishlist-toggle:hover,
+.wishlist-toggle:focus-visible {
+  background-color: #ffd23f;
+  color: #17123b;
+}
+
 .wishlist-remove:focus-visible,
+.wishlist-toggle:focus-visible,
 .wishlist-empty a:focus-visible {
   outline: 3px solid #17123b;
   outline-offset: 3px;
