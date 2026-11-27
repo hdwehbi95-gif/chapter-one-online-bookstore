@@ -5,8 +5,8 @@
 }
 
 body {
-  background-color: #f8f5ef;
-  color: #2f2924;
+  background-color: #fff7e8;
+  color: #17123b;
   font-family: Arial, sans-serif;
   line-height: 1.6;
 }
@@ -23,8 +23,8 @@ a {
 }
 
 .site-header {
-  background-color: #fffdf9;
-  border-bottom: 1px solid #ded6ca;
+  background-color: #ffffff;
+  border-bottom: 4px solid #ff4f87;
   padding: 18px 0;
 }
 
@@ -35,10 +35,13 @@ a {
 }
 
 .logo {
-  color: #6f3f2f;
+  background-color: #00aeb5;
+  border-radius: 8px;
+  color: #ffffff;
   font-family: Georgia, serif;
   font-size: 26px;
   font-weight: bold;
+  padding: 6px 14px;
 }
 
 .nav-list {
@@ -49,11 +52,14 @@ a {
 
 .nav-list a:hover,
 .nav-list a.active {
-  color: #9a593f;
+  color: #ff286f;
+  font-weight: bold;
 }
 
 .hero {
-  background-color: #e9dfd1;
+  background-color: #00aeb5;
+  border-bottom: 10px solid #ffd23f;
+  color: #ffffff;
   padding: 100px 0;
   text-align: center;
 }
@@ -64,11 +70,19 @@ a {
 
 .eyebrow,
 .book-category {
-  color: #9a593f;
+  color: #ff286f;
   font-size: 14px;
   font-weight: bold;
   letter-spacing: 1px;
   text-transform: uppercase;
+}
+
+.hero .eyebrow {
+  background-color: #ffd23f;
+  border-radius: 20px;
+  color: #17123b;
+  display: inline-block;
+  padding: 6px 14px;
 }
 
 h1,
@@ -90,17 +104,22 @@ h1 {
 
 .button {
   display: inline-block;
-  background-color: #6f3f2f;
-  border-radius: 4px;
-  color: white;
-  padding: 12px 24px;
+  background-color: #ff4f87;
+  border: 3px solid #ffffff;
+  border-radius: 24px;
+  box-shadow: 5px 5px 0 #17123b;
+  color: #ffffff;
+  font-weight: bold;
+  padding: 12px 26px;
 }
 
 .button:hover {
-  background-color: #9a593f;
+  background-color: #00c9c8;
+  color: #17123b;
 }
 
 .featured-section {
+  background-color: #fff7e8;
   padding: 70px 0;
 }
 
@@ -110,6 +129,7 @@ h1 {
 }
 
 .section-heading h2 {
+  color: #00aeb5;
   font-size: 34px;
 }
 
@@ -119,9 +139,10 @@ h1 {
 }
 
 .book-card {
-  background-color: #fffdf9;
-  border: 1px solid #ded6ca;
-  border-radius: 6px;
+  background-color: #ffffff;
+  border: 4px solid #17123b;
+  border-radius: 14px;
+  box-shadow: 10px 10px 0 #00c9c8;
   max-width: 280px;
   overflow: hidden;
 }
@@ -130,8 +151,10 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #c8ab8f;
-  color: #5b392c;
+  background-color: #ffd23f;
+  color: #17123b;
+  font-size: 20px;
+  font-weight: bold;
   height: 250px;
 }
 
@@ -145,8 +168,9 @@ h1 {
 }
 
 .site-footer {
-  background-color: #2f2924;
-  color: white;
+  background-color: #17123b;
+  border-top: 8px solid #ff4f87;
+  color: #ffffff;
   padding: 24px 0;
   text-align: center;
 }
