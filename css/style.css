@@ -175,6 +175,46 @@ h1 {
   text-align: center;
 }
 
+.shop-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  border: 2px solid #17123b;
+  background-color: #ffffff;
+  padding: 16px;
+}
+
+.shop-controls div {
+  flex: 1 1 170px;
+  min-width: 0;
+}
+
+.shop-controls label {
+  display: block;
+  font-weight: bold;
+}
+
+.shop-controls input,
+.shop-controls select {
+  width: 100%;
+  padding: 8px;
+}
+
+.shop-note {
+  margin: 12px 0 32px;
+}
+
+.shop-page .book-grid {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.shop-page .book-card {
+  width: 100%;
+}
+
 @media (max-width: 800px) {
   .header-content,
   .nav-list {
