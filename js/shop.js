@@ -33,4 +33,37 @@ function renderBooks(bookList) {
   }
 }
 
-renderBooks(books);
+const searchInput = document.getElementById("book-search");
+const genreSelect = document.getElementById("book-genre");
+const resultsMessage = document.getElementById("shop-results");
+
+function updateCatalogue() {
+  const searchText = searchInput.value.trim().toLowerCase();
+  const selectedGenre = genreSelect.value;
+  const matchingBooks = [];
+
+  for (let i = 0; i < books.length; i++) {
+    const book = books[i];
+    const titleMatches = book.title.toLowerCase().indexOf(searchText) !== -1;
+    const authorMatches = book.author.toLowerCase().indexOf(searchText) !== -1;
+    const genreMatches = selectedGenre === "" || book.category === selectedGenre;
+
+    if ((titleMatches || authorMatches) && genreMatches) {
+      matchingBooks.push(book);
+    }
+  }
+
+  renderBooks(matchingBooks);
+
+  if (matchingBooks.length === 0) {
+    resultsMessage.textContent = "No books found. Try another search or genre.";
+  } else if (matchingBooks.length === 1) {
+    resultsMessage.textContent = "1 book found.";
+  } else {
+    resultsMessage.textContent = matchingBooks.length + " books found.";
+  }
+}
+
+searchInput.addEventListener("input", updateCatalogue);
+genreSelect.addEventListener("change", updateCatalogue);
+updateCatalogue();
