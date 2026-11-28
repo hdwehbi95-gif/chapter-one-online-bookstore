@@ -1,24 +1,20 @@
 const wishlistStorageKey = "chapterOneWishlist";
 let wishlistBookIds = readWishlist();
+let wishlistMessageTimer;
 
 function readWishlist() {
-  try {
-    const savedWishlist = localStorage.getItem(wishlistStorageKey);
-    const parsedWishlist = savedWishlist ? JSON.parse(savedWishlist) : [];
+  const savedWishlist = localStorage.getItem(wishlistStorageKey);
 
-    if (Array.isArray(parsedWishlist)) {
-      return parsedWishlist;
-    }
-  } catch (error) {
+  if (savedWishlist === null) {
     return [];
   }
 
-  return [];
+  return JSON.parse(savedWishlist);
 }
 
 function isBookSaved(bookId) {
   for (let i = 0; i < wishlistBookIds.length; i++) {
-    if (String(wishlistBookIds[i]) === String(bookId)) {
+    if (wishlistBookIds[i] === bookId) {
       return true;
     }
   }
@@ -50,10 +46,11 @@ function createBookCard(book) {
   const wishlistButton = document.createElement("button");
   wishlistButton.className = "wishlist-toggle";
   wishlistButton.type = "button";
-  wishlistButton.textContent = isBookSaved(book.id)
-    ? "Remove from wishlist"
-    : "Add to wishlist";
-  wishlistButton.setAttribute("aria-label", wishlistButton.textContent + ": " + book.title);
+  if (isBookSaved(book.id)) {
+    wishlistButton.textContent = "Remove from wishlist";
+  } else {
+    wishlistButton.textContent = "Add to wishlist";
+  }
   wishlistButton.addEventListener("click", function () {
     toggleWishlist(book.id);
   });
@@ -77,7 +74,7 @@ function toggleWishlist(bookId) {
   let bookIsSaved = false;
 
   for (let i = 0; i < wishlistBookIds.length; i++) {
-    if (String(wishlistBookIds[i]) === String(bookId)) {
+    if (wishlistBookIds[i] === bookId) {
       bookIsSaved = true;
     } else {
       updatedWishlist.push(wishlistBookIds[i]);
@@ -88,20 +85,33 @@ function toggleWishlist(bookId) {
     updatedWishlist.push(bookId);
   }
 
+  localStorage.setItem(wishlistStorageKey, JSON.stringify(updatedWishlist));
   wishlistBookIds = updatedWishlist;
-
   const feedback = document.getElementById("wishlist-feedback");
+  let bookTitle = "";
 
-  try {
-    localStorage.setItem(wishlistStorageKey, JSON.stringify(wishlistBookIds));
-    feedback.textContent = bookIsSaved
-      ? "Book removed from your wishlist."
-      : "Book added to your wishlist.";
-  } catch (error) {
-    feedback.textContent = "Your browser could not save the wishlist change.";
+  for (let i = 0; i < books.length; i++) {
+    if (books[i].id === bookId) {
+      bookTitle = books[i].title;
+    }
   }
 
   renderBooks(books);
+
+  if (bookIsSaved) {
+    feedback.textContent = bookTitle + " removed from your wishlist.";
+  } else {
+    feedback.textContent = bookTitle + " added to your wishlist.";
+  }
+
+  const feedbackMessage = feedback.textContent;
+  setTimeout(function () {
+    if (feedback.textContent === feedbackMessage) {
+      feedback.textContent = "";
+    }
+  }, 2000);
 }
 
 renderBooks(books);
+
+
