@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter One | Wishlist</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/wishlist.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="index.html">Chapter One</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a class="active" href="wishlist.html" aria-current="page">Wishlist</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="account.html">Login</a></li>
+          <li><a href="about-contact.html">About &amp; Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container wishlist-page">
+    <section class="wishlist-heading" aria-labelledby="wishlist-title">
+      <p class="eyebrow">Your reading list</p>
+      <h1 id="wishlist-title">Wishlist</h1>
+      <p>Keep the books you want to come back to in one place.</p>
+    </section>
+
+    <p id="wishlist-status" class="wishlist-status" role="status" aria-live="polite"></p>
+    <p id="wishlist-empty" class="wishlist-empty" hidden>
+      Your wishlist is empty. <a href="shop.html">Browse the shop</a> to find a book you love.
+    </p>
+    <section id="wishlist-books" class="wishlist-grid" aria-label="Saved books"></section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Chapter One. COSC 333 Team Project.</p>
+    </div>
+  </footer>
+
+  <script src="js/books.js"></script>
+  <script src="js/wishlist.js"></script>
+</body>
+</html>
