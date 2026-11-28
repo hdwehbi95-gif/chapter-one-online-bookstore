@@ -1,5 +1,6 @@
 const wishlistStorageKey = "chapterOneWishlist";
 let wishlistBookIds = readWishlist();
+let wishlistMessageTimer;
 
 function readWishlist() {
   const savedWishlist = localStorage.getItem(wishlistStorageKey);
@@ -103,6 +104,12 @@ function toggleWishlist(bookId) {
     feedback.textContent = bookTitle + " added to your wishlist.";
   }
 
+  const feedbackMessage = feedback.textContent;
+  setTimeout(function () {
+    if (feedback.textContent === feedbackMessage) {
+      feedback.textContent = "";
+    }
+  }, 2000);
 }
 
 
