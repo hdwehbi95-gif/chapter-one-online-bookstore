@@ -2,18 +2,13 @@ const wishlistStorageKey = "chapterOneWishlist";
 let wishlistBookIds = readWishlist();
 
 function readWishlist() {
-  try {
-    const savedWishlist = localStorage.getItem(wishlistStorageKey);
-    const parsedWishlist = savedWishlist ? JSON.parse(savedWishlist) : [];
+  const savedWishlist = localStorage.getItem(wishlistStorageKey);
 
-    if (Array.isArray(parsedWishlist)) {
-      return parsedWishlist;
-    }
-  } catch (error) {
+  if (savedWishlist === null) {
     return [];
   }
 
-  return [];
+  return JSON.parse(savedWishlist);
 }
 
 function createWishlistCard(book) {
@@ -41,8 +36,7 @@ function createWishlistCard(book) {
   const removeButton = document.createElement("button");
   removeButton.className = "wishlist-remove";
   removeButton.type = "button";
-  removeButton.textContent = "Remove from wishlist";
-  removeButton.setAttribute("aria-label", "Remove " + book.title + " from wishlist");
+  removeButton.textContent = "Remove " + book.title;
   removeButton.addEventListener("click", function () {
     removeWishlistBook(book.id);
   });
@@ -60,7 +54,7 @@ function renderWishlist() {
 
   for (let i = 0; i < books.length; i++) {
     for (let j = 0; j < wishlistBookIds.length; j++) {
-      if (String(books[i].id) === String(wishlistBookIds[j])) {
+      if (books[i].id === wishlistBookIds[j]) {
         savedBooks.push(books[i]);
         break;
       }
@@ -74,30 +68,25 @@ function renderWishlist() {
     booksContainer.appendChild(createWishlistCard(savedBooks[i]));
   }
 
-  statusMessage.textContent = savedBooks.length === 1
-    ? "1 book saved."
-    : savedBooks.length + " books saved.";
+  if (savedBooks.length === 1) {
+    statusMessage.textContent = "1 book saved.";
+  } else {
+    statusMessage.textContent = savedBooks.length + " books saved.";
+  }
 }
 
 function removeWishlistBook(bookId) {
-  let updatedWishlist = [];
-
   for (let i = 0; i < wishlistBookIds.length; i++) {
-    if (String(wishlistBookIds[i]) !== String(bookId)) {
-      updatedWishlist.push(wishlistBookIds[i]);
+    if (wishlistBookIds[i] === bookId) {
+      wishlistBookIds.splice(i, 1);
+      break;
     }
   }
 
-  wishlistBookIds = updatedWishlist;
-
-  try {
-    localStorage.setItem(wishlistStorageKey, JSON.stringify(wishlistBookIds));
-    renderWishlist();
-  } catch (error) {
-    document.getElementById("wishlist-status").textContent =
-      "The book was removed for now, but your browser could not save this change.";
-    renderWishlist();
-  }
+  localStorage.setItem(wishlistStorageKey, JSON.stringify(wishlistBookIds));
+  renderWishlist();
 }
 
 renderWishlist();
+
+
