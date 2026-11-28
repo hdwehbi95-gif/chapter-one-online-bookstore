@@ -30,7 +30,7 @@
       <p>Find your next favorite by title, author, or genre.</p>
     </div>
 
-    <fieldset class="shop-controls" disabled>
+    <fieldset class="shop-controls">
       <legend>Catalogue controls</legend>
       <div>
         <label for="book-search">Search</label>
@@ -39,17 +39,19 @@
       <div>
         <label for="book-genre">Genre</label>
         <select id="book-genre">
-          <option>All genres</option>
+          <option value="">All genres</option>
+          <option>Self Development</option>
+          <option>Fiction</option>
         </select>
       </div>
       <div>
         <label for="book-sort">Sort by</label>
-        <select id="book-sort">
+        <select id="book-sort" disabled>
           <option>Default order</option>
         </select>
       </div>
     </fieldset>
-    <p class="shop-note">Search, filters, and sorting will be available when the catalogue is added.</p>
+    <p class="shop-note" id="shop-results"></p>
 
     <section>
       <h2>Catalogue preview</h2>
