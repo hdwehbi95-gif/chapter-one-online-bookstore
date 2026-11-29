@@ -115,7 +115,28 @@ function toggleWishlist(bookId) {
 
 const searchInput = document.getElementById("book-search");
 const genreSelect = document.getElementById("book-genre");
+const sortSelect = document.getElementById("book-sort");
 const resultsMessage = document.getElementById("shop-results");
+
+function sortByTitle(bookList, sortOrder) {
+  if (sortOrder === "") {
+    return;
+  }
+
+  for (let i = 0; i < bookList.length - 1; i++) {
+    for (let j = 0; j < bookList.length - 1 - i; j++) {
+      const firstTitle = bookList[j].title.toLowerCase();
+      const secondTitle = bookList[j + 1].title.toLowerCase();
+
+      if ((sortOrder === "title-asc" && firstTitle > secondTitle) ||
+          (sortOrder === "title-desc" && firstTitle < secondTitle)) {
+        const firstBook = bookList[j];
+        bookList[j] = bookList[j + 1];
+        bookList[j + 1] = firstBook;
+      }
+    }
+  }
+}
 
 function updateCatalogue() {
   const searchText = searchInput.value.trim().toLowerCase();
@@ -133,6 +154,7 @@ function updateCatalogue() {
     }
   }
 
+  sortByTitle(matchingBooks, sortSelect.value);
   renderBooks(matchingBooks);
 
   if (matchingBooks.length === 0) {
@@ -146,4 +168,5 @@ function updateCatalogue() {
 
 searchInput.addEventListener("input", updateCatalogue);
 genreSelect.addEventListener("change", updateCatalogue);
+sortSelect.addEventListener("change", updateCatalogue);
 updateCatalogue();
