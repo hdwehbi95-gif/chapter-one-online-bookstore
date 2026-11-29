@@ -1,6 +1,8 @@
 const wishlistStorageKey = "chapterOneWishlist";
+const cartStorageKey = "chapterOneCart";
 let wishlistBookIds = readWishlist();
 let wishlistMessageTimer;
+let cartItems = readCart();
 
 function readWishlist() {
   const savedWishlist = localStorage.getItem(wishlistStorageKey);
@@ -10,6 +12,16 @@ function readWishlist() {
   }
 
   return JSON.parse(savedWishlist);
+}
+
+function readCart() {
+  const savedCart = localStorage.getItem(cartStorageKey);
+
+  if (savedCart === null) {
+    return [];
+  }
+
+  return JSON.parse(savedCart);
 }
 
 function isBookSaved(bookId) {
@@ -55,7 +67,15 @@ function createBookCard(book) {
     toggleWishlist(book.id);
   });
 
-  info.append(category, title, author, wishlistButton);
+  const cartButton = document.createElement("button");
+  cartButton.className = "wishlist-toggle";
+  cartButton.type = "button";
+  cartButton.textContent = "Add to cart";
+  cartButton.addEventListener("click", function () {
+    addToCart(book);
+  });
+
+  info.append(category, title, author, wishlistButton, cartButton);
   card.append(cover, info);
   return card;
 }
@@ -110,6 +130,24 @@ function toggleWishlist(bookId) {
       feedback.textContent = "";
     }
   }, 2000);
+}
+
+function addToCart(book) {
+  let bookIsInCart = false;
+
+  for (let i = 0; i < cartItems.length; i++) {
+    if (cartItems[i].bookId === book.id) {
+      cartItems[i].quantity = cartItems[i].quantity + 1;
+      bookIsInCart = true;
+    }
+  }
+
+  if (!bookIsInCart) {
+    cartItems.push({ bookId: book.id, quantity: 1 });
+  }
+
+  localStorage.setItem(cartStorageKey, JSON.stringify(cartItems));
+  document.getElementById("cart-feedback").textContent = book.title + " added to cart.";
 }
 
 
