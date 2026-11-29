@@ -180,6 +180,7 @@ h1 {
   flex-wrap: wrap;
   gap: 16px;
   border: 2px solid #17123b;
+  border-radius: 14px;
   background-color: #ffffff;
   padding: 16px;
 }
@@ -197,6 +198,10 @@ h1 {
 .shop-controls input,
 .shop-controls select {
   width: 100%;
+  border: 2px solid #17123b;
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: #17123b;
   padding: 8px;
 }
 
