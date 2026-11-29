@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter One | Cart</title>
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/wishlist.css">
+  <link rel="stylesheet" href="css/cart.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="index.html">Chapter One</a>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a class="active" href="cart.html">Cart</a></li>
+          <li><a href="account.html">Login</a></li>
+          <li><a href="about-contact.html">About &amp; Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container cart-page">
+    <section class="cart-heading">
+      <p class="eyebrow">Your books</p>
+      <h1>Your Cart</h1>
+      <p>Review your books and quantities before checkout.</p>
+    </section>
+
+    <p id="cart-empty" class="cart-empty" hidden>
+      Your cart is empty. <a href="shop.html">Browse the shop</a> to add a book.
+    </p>
+
+    <div class="cart-layout">
+      <section id="cart-items" class="cart-items" aria-label="Cart items"></section>
+
+      <aside class="cart-summary" aria-labelledby="cart-summary-title">
+        <h2 id="cart-summary-title">Cart Summary</h2>
+        <p class="cart-summary-row">
+          <span>Items</span>
+          <span id="cart-count">0 items</span>
+        </p>
+        <p class="cart-summary-row cart-total-row">
+          <span>Total</span>
+          <strong id="cart-total">$0.00</strong>
+        </p>
+        <a class="button" href="shop.html">Continue shopping</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Chapter One. COSC 333 Team Project.</p>
+    </div>
+  </footer>
+
+  <script src="js/books.js"></script>
+  <script src="js/book-cover.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
