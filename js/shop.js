@@ -75,7 +75,10 @@ function createBookCard(book) {
     addToCart(book);
   });
 
-  info.append(category, title, author, wishlistButton, cartButton);
+  const actions = document.createElement("div");
+  actions.className = "shop-card-actions";
+  actions.append(wishlistButton, cartButton);
+  info.append(category, title, author, actions);
   card.append(cover, info);
   return card;
 }

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chapter One | Home</title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=home-2">
 </head>
 <body>
   <header class="site-header">
@@ -42,16 +42,14 @@
         <h2>Featured Books</h2>
       </div>
 
-      <div class="book-grid">
-        <article class="book-card">
-          <div class="book-cover">Book Cover</div>
-          <div class="book-info">
-            <p class="book-category">Fiction</p>
-            <h3>Featured Book</h3>
-            <p>Book details will be added in a later project stage.</p>
-          </div>
-        </article>
+      <div class="book-grid home-book-grid" id="featured-books"></div>
+    </section>
+
+    <section class="container home-arrivals">
+      <div class="section-heading">
+        <h2>New Arrivals</h2>
       </div>
+      <div class="book-grid home-book-grid" id="new-arrivals"></div>
     </section>
   </main>
 
@@ -60,5 +58,8 @@
       <p>&copy; 2026 Chapter One. COSC 333 Team Project.</p>
     </div>
   </footer>
+  <script src="js/books.js"></script>
+  <script src="js/book-cover.js"></script>
+  <script src="js/home.js"></script>
 </body>
 </html>
