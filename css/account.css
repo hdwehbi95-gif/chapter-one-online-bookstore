@@ -1,0 +1,149 @@
+.account-page {
+    padding: 60px 0;
+}
+
+.account-container {
+    width: 90%;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.account-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.account-heading h1 {
+    font-size: 36px;
+    margin: 12px 0;
+}
+
+.account-heading p {
+    color: #17123b;
+}
+
+.account-box {
+    background-color: #ffffff;
+    border: 3px solid #17123b;
+    border-radius: 14px;
+    box-shadow: 8px 8px 0 #00aeb5;
+    overflow: hidden;
+}
+
+.account-tabs {
+    display: flex;
+    background-color: #fff7e8;
+    border-bottom: 3px solid #17123b;
+}
+
+.account-tabs button {
+    width: 50%;
+    background-color: #fff7e8;
+    border: none;
+    color: #17123b;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 16px;
+}
+
+.account-tabs button:hover {
+    background-color: #ffd23f;
+}
+
+.account-tabs .active-tab {
+    background-color: #00aeb5;
+    color: #ffffff;
+}
+
+#login-section,
+#signup-section {
+    padding: 30px;
+}
+
+#login-section h2,
+#signup-section h2 {
+    color: #00aeb5;
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+#login-section>p,
+#signup-section>p {
+    margin-bottom: 22px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.form-group input {
+    width: 100%;
+    border: 2px solid #17123b;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #17123b;
+    font-size: 15px;
+    padding: 12px;
+}
+
+.form-group input:focus {
+    border-color: #00aeb5;
+    outline: none;
+}
+
+.account-button {
+    width: 100%;
+    background-color: #ff4f87;
+    border: 3px solid #17123b;
+    border-radius: 24px;
+    box-shadow: 4px 4px 0 #17123b;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 17px;
+    font-weight: bold;
+    margin-top: 8px;
+    padding: 12px;
+}
+
+.account-button:hover {
+    background-color: #00aeb5;
+    color: #17123b;
+}
+
+.account-switch {
+    margin-top: 22px;
+    text-align: center;
+}
+
+.account-switch a {
+    color: #ff286f;
+    font-weight: bold;
+}
+
+.account-switch a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+
+    .account-page {
+        padding: 35px 0;
+    }
+
+    .account-heading h1 {
+        font-size: 28px;
+    }
+
+    #login-section,
+    #signup-section {
+        padding: 22px;
+    }
+
+}
