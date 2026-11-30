@@ -22,13 +22,22 @@ function isBookSaved(bookId) {
   return false;
 }
 
+function createBookDetailsLink(bookId) {
+  const link = document.createElement("a");
+  link.href = "book-details.html";
+  link.addEventListener("click", function () {
+    sessionStorage.setItem("chapterOneSelectedBook", JSON.stringify(bookId));
+  });
+  return link;
+}
+
 function createBookCard(book) {
   const card = document.createElement("article");
   card.className = "book-card";
 
-  const cover = document.createElement("div");
+  const cover = createBookDetailsLink(book.id);
   cover.className = "book-cover";
-  cover.textContent = book.title;
+  showBookCover(cover, book);
 
   const info = document.createElement("div");
   info.className = "book-info";
@@ -38,7 +47,10 @@ function createBookCard(book) {
   category.textContent = book.category;
 
   const title = document.createElement("h3");
-  title.textContent = book.title;
+  const titleLink = createBookDetailsLink(book.id);
+  titleLink.className = "book-details-link";
+  titleLink.textContent = book.title;
+  title.appendChild(titleLink);
 
   const author = document.createElement("p");
   author.textContent = book.author;

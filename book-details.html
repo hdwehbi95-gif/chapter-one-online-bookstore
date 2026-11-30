@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter One | Book Details</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/book-details.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="index.html">Chapter One</a>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a class="active" href="shop.html">Shop</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="cart.html">Cart</a></li>
+          <li><a href="account.html">Login</a></li>
+          <li><a href="about-contact.html">About &amp; Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container details-page">
+    <a class="details-back" href="shop.html">&larr; Back to Shop</a>
+    <p id="details-message">Choose a book from the Shop to see its details.</p>
+    <article class="details-card" id="details-card" style="display: none;">
+      <div class="book-cover details-cover" id="details-cover"></div>
+      <div class="details-info">
+        <p class="book-category" id="details-category"></p>
+        <h1 id="details-title"></h1>
+        <p id="details-author"></p>
+        <p class="details-price" id="details-price"></p>
+        <h2>Description</h2>
+        <p id="details-description"></p>
+      </div>
+    </article>
+
+    <section class="details-reviews" id="details-reviews" style="display: none;">
+      <h2>Reviews</h2>
+      <p>No reviews yet.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Chapter One. COSC 333 Team Project.</p>
+    </div>
+  </footer>
+  <script src="js/books.js"></script>
+  <script src="js/book-cover.js"></script>
+  <script src="js/book-details.js"></script>
+</body>
+</html>
