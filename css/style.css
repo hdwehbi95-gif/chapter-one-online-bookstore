@@ -141,6 +141,28 @@ h1 {
   justify-content: center;
 }
 
+.home-book-grid {
+  flex-wrap: wrap;
+  gap: 32px;
+}
+
+.home-book-grid .book-card {
+  flex: 1 1 215px;
+  min-width: 0;
+}
+
+.home-book-grid .book-cover {
+  height: 194px;
+}
+
+.home-book-grid .book-cover-image {
+  height: 168px;
+}
+
+.home-arrivals {
+  padding-bottom: 72px;
+}
+
 .book-card {
   background-color: #ffffff;
   border: 4px solid #17123b;
@@ -308,8 +330,15 @@ h1 {
   line-height: 1.3;
 }
 
-.shop-page .wishlist-toggle {
+.shop-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   margin-top: auto;
+}
+
+.shop-page .shop-card-actions .wishlist-toggle {
+  margin-top: 0;
 }
 
 .shop-page .book-info h3 + p {
