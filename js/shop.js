@@ -67,9 +67,42 @@ function createBookCard(book) {
     toggleWishlist(book.id);
   });
 
-  info.append(category, title, author, wishlistButton);
+  const cartButton = document.createElement("button");
+  cartButton.className = "wishlist-toggle cart-toggle";
+  cartButton.type = "button";
+  cartButton.textContent = "Add to cart";
+  cartButton.addEventListener("click", function () {
+    addToCart(book);
+  });
+
+  info.append(category, title, author, wishlistButton, cartButton);
   card.append(cover, info);
   return card;
+}
+
+function addToCart(book) {
+  const savedCart = localStorage.getItem("chapterOneCart");
+  let cartItems = [];
+
+  if (savedCart !== null) {
+    cartItems = JSON.parse(savedCart);
+  }
+
+  let bookIsInCart = false;
+
+  for (let i = 0; i < cartItems.length; i++) {
+    if (cartItems[i].bookId === book.id) {
+      cartItems[i].quantity = cartItems[i].quantity + 1;
+      bookIsInCart = true;
+    }
+  }
+
+  if (!bookIsInCart) {
+    cartItems.push({ bookId: book.id, quantity: 1 });
+  }
+
+  localStorage.setItem("chapterOneCart", JSON.stringify(cartItems));
+  document.getElementById("cart-feedback").textContent = book.title + " added to cart.";
 }
 
 function renderBooks(bookList) {

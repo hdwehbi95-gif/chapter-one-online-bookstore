@@ -7,6 +7,7 @@ const books = [
     image: "https://wimpykid.com/wp-content/uploads/2021/10/1.png",
     angledCover: true,
     price: "$14.00",
+    priceValue: 14,
     description: "Greg Heffley records the ups and downs of starting middle school in his journal."
   },
   {
@@ -17,6 +18,7 @@ const books = [
     image: "https://wimpykid.com/wp-content/uploads/2021/10/2.png",
     angledCover: true,
     price: "$14.00",
+    priceValue: 14,
     description: "Greg tries to keep an embarrassing secret from getting out, but his older brother Rodrick knows what happened."
   },
   {
@@ -27,6 +29,7 @@ const books = [
     image: "https://wimpykid.com/wp-content/uploads/2021/10/3.png",
     angledCover: true,
     price: "$14.00",
+    priceValue: 14,
     description: "Greg's dad wants him to toughen up, and Greg has to find a way around his plans."
   },
   {
@@ -37,6 +40,7 @@ const books = [
     "image": "https://wimpykid.com/wp-content/uploads/2021/10/4.png",
     "angledCover": true,
     "price": "$14.00",
+    priceValue: 14,
     "description": "Greg has big plans for a lazy summer, but his family has other ideas."
   },
   {
@@ -47,6 +51,7 @@ const books = [
     "image": "https://wimpykid.com/wp-content/uploads/2021/10/5.png",
     "angledCover": true,
     "price": "$14.00",
+    priceValue: 14,
     "description": "Greg faces new responsibilities and the awkward surprises of growing up."
   },
   {
@@ -57,6 +62,7 @@ const books = [
     "image": "https://wimpykid.com/wp-content/uploads/2021/10/6.png",
     "angledCover": true,
     "price": "$14.00",
+    priceValue: 14,
     "description": "A snowstorm traps Greg at home just as he is trying to stay out of trouble."
   },
   {
@@ -67,6 +73,7 @@ const books = [
     "image": "images/covers/silver-eyes-angled.png",
     "angledCover": true,
     "price": "$15.00",
+    priceValue: 15,
     "description": "Charlie and her friends return to Freddy Fazbear's Pizza and uncover what the abandoned restaurant has been hiding."
   },
   {
@@ -77,6 +84,7 @@ const books = [
     "image": "images/covers/twisted-ones-angled.png",
     "angledCover": true,
     "price": "$15.00",
+    priceValue: 15,
     "description": "A new string of disturbing discoveries forces Charlie to face what she thought she had left behind."
   },
   {
@@ -87,6 +95,7 @@ const books = [
     "image": "images/covers/fourth-closet-angled.png",
     "angledCover": true,
     "price": "$15.00",
+    priceValue: 15,
     "description": "John and his friends look for answers as familiar faces and disappearances pull them back into the mystery."
   },
   {
@@ -97,6 +106,7 @@ const books = [
     "image": "images/covers/minecraft-island-angled.png",
     "angledCover": true,
     "price": "$15.00",
+    priceValue: 15,
     "description": "A stranded explorer must figure out the rules of a blocky island to survive."
   },
   {
@@ -107,6 +117,7 @@ const books = [
     "image": "images/covers/minecraft-crash-angled.png",
     "angledCover": true,
     "price": "$15.00",
+    priceValue: 15,
     "description": "Bianca enters a virtual Minecraft world and searches for her missing friend."
   },
   {
@@ -117,6 +128,7 @@ const books = [
     "image": "images/covers/minecraft-lost-journals-angled.png",
     "angledCover": true,
     "price": "$15.00",
+    priceValue: 15,
     "description": "An old journal leads two friends through a portal into the Nether."
   },
   {
@@ -126,6 +138,7 @@ const books = [
     "category": "Fiction",
     "image": "https://covers.openlibrary.org/b/isbn/9780374312640-M.jpg?default=false",
     "price": "$15.00",
+    priceValue: 15,
     "description": "Stanley digs holes at a desert camp and starts to suspect the warden is looking for something."
   },
   {
@@ -135,6 +148,7 @@ const books = [
     "category": "Fiction",
     "image": "https://covers.openlibrary.org/b/isbn/9780064400558-M.jpg?default=false",
     "price": "$15.00",
+    priceValue: 15,
     "description": "A clever spider named Charlotte comes up with a plan to save her friend Wilbur."
   }
 ];
