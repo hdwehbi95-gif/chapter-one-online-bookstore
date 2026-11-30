@@ -13,6 +13,10 @@ if (selectedBookValue !== null) {
       document.getElementById("details-author").textContent = "By " + book.author;
       document.getElementById("details-price").textContent = book.price;
       document.getElementById("details-description").textContent = book.description;
+      document.getElementById("details-add-to-cart").addEventListener("click", function () {
+        addToCart(book);
+        document.getElementById("details-cart-feedback").textContent = book.title + " added to cart.";
+      });
       document.getElementById("details-message").style.display = "none";
       document.getElementById("details-card").style.display = "flex";
       document.getElementById("details-reviews").style.display = "block";

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chapter One | Book Details</title>
   <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/book-details.css">
+  <link rel="stylesheet" href="css/book-details.css?v=3">
 </head>
 <body>
   <header class="site-header">
@@ -36,6 +36,10 @@
         <p class="details-price" id="details-price"></p>
         <h2>Description</h2>
         <p id="details-description"></p>
+        <div class="details-actions">
+          <p id="details-cart-feedback" role="status"></p>
+          <button class="button details-add" id="details-add-to-cart" type="button">Add to Cart</button>
+        </div>
       </div>
     </article>
 
@@ -52,6 +56,7 @@
   </footer>
   <script src="js/books.js"></script>
   <script src="js/book-cover.js"></script>
-  <script src="js/book-details.js"></script>
+  <script src="js/cart-storage.js"></script>
+  <script src="js/book-details.js?v=2"></script>
 </body>
 </html>
