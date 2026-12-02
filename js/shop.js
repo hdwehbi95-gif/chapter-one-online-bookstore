@@ -1,30 +1,8 @@
-const wishlistStorageKey = "chapterOneWishlist";
-let wishlistBookIds = readWishlist();
 let wishlistMessageTimer;
-
-function readWishlist() {
-  const savedWishlist = localStorage.getItem(wishlistStorageKey);
-
-  if (savedWishlist === null) {
-    return [];
-  }
-
-  return JSON.parse(savedWishlist);
-}
-
-function isBookSaved(bookId) {
-  for (let i = 0; i < wishlistBookIds.length; i++) {
-    if (wishlistBookIds[i] === bookId) {
-      return true;
-    }
-  }
-
-  return false;
-}
 
 function createBookDetailsLink(bookId) {
   const link = document.createElement("a");
-  link.href = "book-details.html";
+  link.href = "book-details.html?v=shop-details";
   link.addEventListener("click", function () {
     sessionStorage.setItem("chapterOneSelectedBook", JSON.stringify(bookId));
   });
@@ -55,16 +33,15 @@ function createBookCard(book) {
   const author = document.createElement("p");
   author.textContent = book.author;
 
+  const price = document.createElement("p");
+  price.className = "book-price";
+  price.textContent = book.price;
+
   const wishlistButton = document.createElement("button");
-  wishlistButton.className = "wishlist-toggle";
   wishlistButton.type = "button";
-  if (isBookSaved(book.id)) {
-    wishlistButton.textContent = "Remove from wishlist";
-  } else {
-    wishlistButton.textContent = "Add to wishlist";
-  }
+  updateWishlistHeart(wishlistButton, book, isBookSaved(book.id));
   wishlistButton.addEventListener("click", function () {
-    toggleWishlist(book.id);
+    toggleWishlist(book, wishlistButton);
   });
 
   const cartButton = document.createElement("button");
@@ -78,9 +55,9 @@ function createBookCard(book) {
 
   const actions = document.createElement("div");
   actions.className = "shop-card-actions";
-  actions.append(wishlistButton, cartButton);
-  info.append(category, title, author, actions);
-  card.append(cover, info);
+  actions.appendChild(cartButton);
+  info.append(category, title, author, price, actions);
+  card.append(cover, wishlistButton, info);
   return card;
 }
 
@@ -93,39 +70,14 @@ function renderBooks(bookList) {
   }
 }
 
-function toggleWishlist(bookId) {
-  let updatedWishlist = [];
-  let bookIsSaved = false;
-
-  for (let i = 0; i < wishlistBookIds.length; i++) {
-    if (wishlistBookIds[i] === bookId) {
-      bookIsSaved = true;
-    } else {
-      updatedWishlist.push(wishlistBookIds[i]);
-    }
-  }
-
-  if (!bookIsSaved) {
-    updatedWishlist.push(bookId);
-  }
-
-  localStorage.setItem(wishlistStorageKey, JSON.stringify(updatedWishlist));
-  wishlistBookIds = updatedWishlist;
+function toggleWishlist(book, button) {
+  const saved = toggleBookWishlist(book, button);
   const feedback = document.getElementById("wishlist-feedback");
-  let bookTitle = "";
 
-  for (let i = 0; i < books.length; i++) {
-    if (books[i].id === bookId) {
-      bookTitle = books[i].title;
-    }
-  }
-
-  updateCatalogue();
-
-  if (bookIsSaved) {
-    feedback.textContent = bookTitle + " removed from your wishlist.";
+  if (!saved) {
+    feedback.textContent = book.title + " removed from your wishlist.";
   } else {
-    feedback.textContent = bookTitle + " added to your wishlist.";
+    feedback.textContent = book.title + " added to your wishlist.";
   }
 
   const feedbackMessage = feedback.textContent;
@@ -181,7 +133,13 @@ function updateCatalogue() {
   sortByTitle(matchingBooks, sortSelect.value);
   renderBooks(matchingBooks);
 
-  if (matchingBooks.length === 0) {
+  if (selectedGenre !== "") {
+    if (matchingBooks.length === 1) {
+      resultsMessage.textContent = "1 book in " + selectedGenre;
+    } else {
+      resultsMessage.textContent = matchingBooks.length + " books in " + selectedGenre;
+    }
+  } else if (matchingBooks.length === 0) {
     resultsMessage.textContent = "No books found. Try another search or genre.";
   } else if (matchingBooks.length === 1) {
     resultsMessage.textContent = "1 book found.";
@@ -190,7 +148,14 @@ function updateCatalogue() {
   }
 }
 
+const headerSearchText = sessionStorage.getItem("chapterOneSearch");
+if (headerSearchText !== null) {
+  searchInput.value = headerSearchText;
+  sessionStorage.setItem("chapterOneSearch", "");
+}
+
 searchInput.addEventListener("input", updateCatalogue);
+document.getElementById("shop-search-button").addEventListener("click", updateCatalogue);
 genreSelect.addEventListener("change", updateCatalogue);
 sortSelect.addEventListener("change", updateCatalogue);
 updateCatalogue();

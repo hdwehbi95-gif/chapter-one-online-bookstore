@@ -4,20 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chapter One | Home</title>
-  <link rel="stylesheet" href="css/style.css?v=home-2">
+  <link rel="stylesheet" href="css/style.css?v=store-polish">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-content">
-      <a class="logo" href="index.html">Chapter One</a>
+      <a class="logo" href="index.html">
+        <img class="logo-book" src="images/chapter-one-logo.png" alt="">
+        <span class="logo-wordmark">
+          Chapter <span class="logo-one">One</span>
+          <span class="logo-tagline">Bookstore</span>
+        </span>
+      </a>
 
+      <form class="header-search" id="header-search-form" action="shop.html">
+        <input type="hidden" name="v" value="shop-details">
+        <input type="search" id="book-search" aria-label="Search books by title or author" placeholder="Search books or authors…">
+        <button type="submit">Search</button>
+      </form>
       <nav>
         <ul class="nav-list">
           <li><a class="active" href="index.html">Home</a></li>
-          <li><a href="shop.html">Shop</a></li>
+          <li><a href="shop.html?v=shop-details">Shop</a></li>
           <li><a href="wishlist.html">Wishlist</a></li>
-          <li><a href="cart.html">Cart</a></li>
-          <li><a href="account.html">Login</a></li>
+          <li><a href="cart.html">Cart <span class="nav-cart-count" id="nav-cart-count">0</span></a></li>
+          <li><a class="nav-login" href="account.html">Login</a></li>
           <li><a href="about-contact.html">About &amp; Contact</a></li>
         </ul>
       </nav>
@@ -26,13 +37,24 @@
 
   <main>
     <section class="hero">
+      <div class="hero-circle" aria-hidden="true"></div>
       <div class="container hero-content">
-        <p class="eyebrow">Find your next favorite book</p>
-        <h1>Every great story starts with Chapter One.</h1>
-        <p class="hero-text">
-          Browse books from different genres and build your own reading list.
-        </p>
-        <a class="button" href="shop.html">Browse Books</a>
+        <div class="hero-copy">
+          <p class="eyebrow">Find your next favorite book</p>
+          <h1>Every great story starts with Chapter One.</h1>
+          <p class="hero-text">
+            Browse books from different genres and build your own reading list.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="shop.html?v=shop-details">Browse Books</a>
+            <a class="button hero-wishlist" href="wishlist.html">View Wishlist</a>
+          </div>
+        </div>
+        <div class="hero-display" aria-hidden="true">
+          <img src="images/covers/captain-underpants.png" alt="">
+          <img class="hero-display-featured" src="images/covers/goblet-of-fire.png?v=2" alt="">
+          <img class="hero-display-dracula" src="images/covers/dracula.png?v=2" alt="">
+        </div>
       </div>
     </section>
 
@@ -50,6 +72,7 @@
         <h2>New Arrivals</h2>
       </div>
       <div class="book-grid home-book-grid" id="new-arrivals"></div>
+      <p class="home-arrivals-link"><a href="shop.html?v=shop-details">View all new arrivals &rarr;</a></p>
     </section>
   </main>
 
@@ -60,6 +83,8 @@
   </footer>
   <script src="js/books.js"></script>
   <script src="js/book-cover.js"></script>
-  <script src="js/home.js"></script>
+  <script src="js/cart-storage.js?v=2"></script>
+  <script src="js/home.js?v=8"></script>
+  <script src="js/header-search.js"></script>
 </body>
 </html>

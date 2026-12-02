@@ -4,20 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chapter One | Book Details</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="css/book-details.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=shop-details">
+  <link rel="stylesheet" href="css/book-details.css?v=6">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-content">
-      <a class="logo" href="index.html">Chapter One</a>
+      <a class="logo" href="index.html">
+        <img class="logo-book" src="images/chapter-one-logo.png" alt="">
+        <span class="logo-wordmark">
+          Chapter <span class="logo-one">One</span>
+          <span class="logo-tagline">Bookstore</span>
+        </span>
+      </a>
+      <form class="header-search" id="header-search-form" action="shop.html">
+        <input type="hidden" name="v" value="shop-details">
+        <input type="search" id="book-search" aria-label="Search books by title or author" placeholder="Search books or authors…">
+        <button type="submit">Search</button>
+      </form>
       <nav>
         <ul class="nav-list">
           <li><a href="index.html">Home</a></li>
-          <li><a class="active" href="shop.html">Shop</a></li>
+          <li><a class="active" href="shop.html?v=shop-details">Shop</a></li>
           <li><a href="wishlist.html">Wishlist</a></li>
-          <li><a href="cart.html">Cart</a></li>
-          <li><a href="account.html">Login</a></li>
+          <li><a href="cart.html">Cart <span class="nav-cart-count" id="nav-cart-count">0</span></a></li>
+          <li><a class="nav-login" href="account.html">Login</a></li>
           <li><a href="about-contact.html">About &amp; Contact</a></li>
         </ul>
       </nav>
@@ -25,27 +36,29 @@
   </header>
 
   <main class="container details-page">
-    <a class="details-back" href="shop.html">&larr; Back to Shop</a>
+    <a class="details-back" href="shop.html?v=shop-details">&larr; Back to Shop</a>
     <p id="details-message">Choose a book from the Shop to see its details.</p>
     <article class="details-card" id="details-card" style="display: none;">
-      <div class="book-cover details-cover" id="details-cover"></div>
+      <div class="details-media">
+        <div class="book-cover details-cover" id="details-cover"></div>
+        <button type="button" id="details-wishlist"></button>
+      </div>
       <div class="details-info">
         <p class="book-category" id="details-category"></p>
         <h1 id="details-title"></h1>
         <p id="details-author"></p>
-        <p class="details-price" id="details-price"></p>
-        <h2>Description</h2>
         <p id="details-description"></p>
         <div class="details-actions">
-          <p id="details-cart-feedback" role="status"></p>
+          <p class="details-price" id="details-price"></p>
           <button class="button details-add" id="details-add-to-cart" type="button">Add to Cart</button>
         </div>
+        <p id="details-cart-feedback" role="status"></p>
       </div>
     </article>
 
-    <section class="details-reviews" id="details-reviews" style="display: none;">
-      <h2>Reviews</h2>
-      <p>No reviews yet.</p>
+    <section class="details-related" id="details-related" hidden>
+      <div class="section-heading"><h2>You might also like</h2></div>
+      <div class="book-grid home-book-grid" id="details-related-books"></div>
     </section>
   </main>
 
@@ -56,7 +69,9 @@
   </footer>
   <script src="js/books.js"></script>
   <script src="js/book-cover.js"></script>
-  <script src="js/cart-storage.js"></script>
-  <script src="js/book-details.js?v=2"></script>
+  <script src="js/cart-storage.js?v=2"></script>
+  <script src="js/wishlist-heart.js"></script>
+  <script src="js/book-details.js?v=4"></script>
+  <script src="js/header-search.js"></script>
 </body>
 </html>
