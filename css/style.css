@@ -341,7 +341,7 @@ h1 {
   padding: 56px 0;
 }
 
-.hero+.featured-section {
+.hero + .featured-section {
   padding-top: 36px;
 }
 
@@ -405,7 +405,7 @@ h1 {
   box-shadow: 6px 6px 0 #17123b;
 }
 
-.home-book-grid .book-card>a {
+.home-book-grid .book-card > a {
   position: relative;
   display: flex;
   flex: 1;
@@ -705,7 +705,7 @@ a.book-cover:focus {
   margin-top: 0;
 }
 
-.shop-page .book-info h3+p {
+.shop-page .book-info h3 + p {
   margin-bottom: 12px;
 }
 
@@ -790,7 +790,6 @@ a.book-cover:focus {
 }
 
 @media (max-width: 480px) {
-
   .featured-section,
   .shop-page {
     padding: 36px 0;

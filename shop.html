@@ -4,20 +4,30 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chapter One | Shop</title>
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <link rel="stylesheet" href="css/wishlist.css">
+  <link rel="stylesheet" href="css/style.css?v=shop-details">
+  <link rel="stylesheet" href="css/wishlist.css?v=2">
 </head>
 <body>
   <header class="site-header">
     <div class="container header-content">
-      <a class="logo" href="index.html">Chapter One</a>
+      <a class="logo" href="index.html">
+        <img class="logo-book" src="images/chapter-one-logo.png" alt="">
+        <span class="logo-wordmark">
+          Chapter <span class="logo-one">One</span>
+          <span class="logo-tagline">Bookstore</span>
+        </span>
+      </a>
+      <div class="header-search">
+        <input type="search" id="book-search" aria-label="Search books by title or author" placeholder="Search books or authors…">
+        <button type="button" id="shop-search-button">Search</button>
+      </div>
       <nav>
         <ul class="nav-list">
           <li><a href="index.html">Home</a></li>
-          <li><a class="active" href="shop.html">Shop</a></li>
+          <li><a class="active" href="shop.html?v=shop-details">Shop</a></li>
           <li><a href="wishlist.html">Wishlist</a></li>
-          <li><a href="cart.html">Cart</a></li>
-          <li><a href="account.html">Login</a></li>
+          <li><a href="cart.html">Cart <span class="nav-cart-count" id="nav-cart-count">0</span></a></li>
+          <li><a class="nav-login" href="account.html">Login</a></li>
           <li><a href="about-contact.html">About &amp; Contact</a></li>
         </ul>
       </nav>
@@ -25,23 +35,20 @@
   </header>
 
   <main class="container featured-section shop-page">
-    <div class="section-heading">
+    <div class="section-heading store-heading">
+      <p class="eyebrow">The collection</p>
       <h1>Browse Books</h1>
       <p>Find your next favorite by title, author, or genre.</p>
     </div>
 
-    <fieldset class="shop-controls">
-      <legend>Catalogue controls</legend>
-      <div>
-        <label for="book-search">Search</label>
-        <input type="search" id="book-search" placeholder="Title or author">
-      </div>
+    <fieldset class="shop-controls" aria-label="Catalogue controls">
       <div>
         <label for="book-genre">Genre</label>
         <select id="book-genre">
           <option value="">All genres</option>
-          <option>Self Development</option>
           <option>Fiction</option>
+          <option>Horror</option>
+          <option>Adventure</option>
         </select>
       </div>
       <div>
@@ -52,13 +59,12 @@
           <option value="title-desc">Title (Z to A)</option>
         </select>
       </div>
+      <p id="shop-results" role="status"></p>
     </fieldset>
-    <p class="shop-note" id="shop-results"></p>
-
-    <section>
-      <h2>Catalogue preview</h2>
+    <section aria-label="Books">
       <div class="book-grid" id="booksContainer"></div>
       <p id="wishlist-feedback" class="wishlist-feedback" role="status" aria-live="polite"></p>
+      <p id="cart-feedback" class="wishlist-feedback" role="status" aria-live="polite"></p>
     </section>
   </main>
 
@@ -68,6 +74,9 @@
     </div>
   </footer>
   <script src="js/books.js"></script>
-  <script src="js/shop.js"></script>
+  <script src="js/book-cover.js"></script>
+  <script src="js/cart-storage.js?v=2"></script>
+  <script src="js/wishlist-heart.js"></script>
+  <script src="js/shop.js?v=10"></script>
 </body>
 </html>

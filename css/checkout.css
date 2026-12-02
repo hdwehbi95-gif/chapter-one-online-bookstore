@@ -1,0 +1,144 @@
+.checkout-page {
+  padding: 48px 0 64px;
+}
+
+.checkout-heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.checkout-heading h1 {
+  margin-top: 0;
+}
+
+.checkout-heading > p:last-child {
+  font-size: 17px;
+}
+
+.checkout-layout {
+  align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.checkout-form,
+.checkout-summary {
+  background-color: #ffffff;
+  border: 2px solid #17123b;
+  border-radius: 14px;
+  box-shadow: 6px 6px 0 #17123b;
+  padding: 24px;
+}
+
+.checkout-form {
+  display: flex;
+  flex: 2 1 380px;
+  flex-direction: column;
+}
+
+.checkout-form h2,
+.checkout-summary h2 {
+  font-size: 26px;
+  margin: 0 0 20px;
+}
+
+.checkout-form label {
+  font-weight: bold;
+  margin: 0 0 6px;
+}
+
+.checkout-form input,
+.checkout-form textarea {
+  border: 2px solid #17123b;
+  border-radius: 9px;
+  color: #17123b;
+  font: inherit;
+  margin-bottom: 18px;
+  padding: 10px;
+  width: 100%;
+}
+
+.checkout-form textarea {
+  resize: vertical;
+}
+
+.checkout-submit {
+  cursor: pointer;
+}
+
+.checkout-summary {
+  flex: 1 1 260px;
+}
+
+.checkout-item {
+  border-bottom: 1px solid #e7e4ef;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+}
+
+.checkout-item-name {
+  font-weight: bold;
+  line-height: 1.35;
+}
+
+.checkout-item-detail {
+  color: #514d6a;
+  font-size: 14px;
+  margin-top: 4px;
+}
+
+.checkout-total {
+  border-top: 2px solid #e7e4ef;
+  display: flex;
+  font-size: 20px;
+  justify-content: space-between;
+  margin: 20px 0;
+  padding-top: 14px;
+}
+
+.checkout-back {
+  color: #a70b46;
+  font-weight: bold;
+}
+
+.checkout-empty {
+  background-color: #ffffff;
+  border: 3px dashed #00aeb5;
+  border-radius: 14px;
+  margin: 24px auto;
+  max-width: 620px;
+  padding: 28px;
+  text-align: center;
+}
+
+.checkout-empty .button {
+  margin-top: 12px;
+}
+
+.checkout-message {
+  min-height: 1.5em;
+  margin: 14px 0 0;
+  text-align: center;
+}
+
+@media (max-width: 760px) {
+  .checkout-page {
+    padding-top: 36px;
+  }
+
+  .checkout-heading h1 {
+    font-size: 36px;
+  }
+
+  .checkout-layout {
+    flex-direction: column;
+  }
+
+  .checkout-form,
+  .checkout-summary {
+    width: 100%;
+  }
+}
