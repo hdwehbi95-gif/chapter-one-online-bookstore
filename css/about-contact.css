@@ -1,0 +1,154 @@
+.about-contact-page {
+    padding-top: 50px;
+}
+
+.about-section {
+    padding: 50px 0 70px;
+    text-align: center;
+}
+
+.about-section h1 {
+    color: #00aeb5;
+    font-size: 42px;
+    margin: 12px 0 20px;
+}
+
+.about-intro {
+    font-size: 19px;
+    max-width: 750px;
+    margin: 0 auto 40px;
+}
+
+.about-content {
+    background-color: #ffffff;
+    border: 3px solid #17123b;
+    border-radius: 14px;
+    box-shadow: 8px 8px 0 #00c9c8;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 30px;
+    text-align: left;
+}
+
+.about-content h2 {
+    color: #00aeb5;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.about-content p {
+    margin-bottom: 14px;
+}
+
+.contact-section {
+    background-color: #ffffff;
+    border-top: 6px solid #ffd23f;
+    padding: 70px 0;
+}
+
+.contact-section .section-heading h2 {
+    color: #00aeb5;
+    font-size: 34px;
+    margin-bottom: 10px;
+}
+
+.contact-section .section-heading>p:last-child {
+    margin-top: 10px;
+}
+
+.contact-container {
+    display: flex;
+    gap: 35px;
+    margin-top: 40px;
+    align-items: flex-start;
+}
+
+.contact-info {
+    flex: 1;
+    background-color: #00aeb5;
+    border-radius: 14px;
+    color: #ffffff;
+    padding: 30px;
+}
+
+.contact-info h3,
+.contact-form-box h3 {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.contact-info p {
+    margin-bottom: 16px;
+}
+
+.contact-form-box {
+    flex: 1.5;
+    background-color: #fff7e8;
+    border: 3px solid #17123b;
+    border-radius: 14px;
+    padding: 30px;
+}
+
+.contact-form-box h3 {
+    color: #17123b;
+}
+
+.contact-form-box .form-group {
+    margin-bottom: 18px;
+}
+
+.contact-form-box label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.contact-form-box input,
+.contact-form-box textarea {
+    width: 100%;
+    border: 2px solid #17123b;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-size: 15px;
+    padding: 12px;
+}
+
+.contact-form-box textarea {
+    resize: vertical;
+}
+
+.contact-button {
+    background-color: #ff4f87;
+    border: 2px solid #17123b;
+    border-radius: 22px;
+    color: #ffffff;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    padding: 12px 25px;
+}
+
+.contact-button:hover {
+    background-color: #00aeb5;
+    color: #17123b;
+}
+
+#contact-message {
+    margin-top: 15px;
+}
+
+@media (max-width: 800px) {
+    .contact-container {
+        flex-direction: column;
+    }
+
+    .contact-info,
+    .contact-form-box {
+        width: 100%;
+    }
+
+    .about-section h1 {
+        font-size: 34px;
+    }
+}
