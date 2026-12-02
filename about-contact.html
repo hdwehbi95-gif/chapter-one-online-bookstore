@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter One | About & Contact</title>
+
+    <link rel="stylesheet" href="css/style.css?v=store-polish">
+    <link rel="stylesheet" href="css/about-contact.css">
+    <script src="js/about-contact.js" defer></script>
+</head>
+
+<body>
+
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="logo" href="index.html">
+                <img class="logo-book" src="images/chapter-one-logo.png" alt="">
+                <span class="logo-wordmark">
+                    Chapter <span class="logo-one">One</span>
+                    <span class="logo-tagline">Bookstore</span>
+                </span>
+            </a>
+
+            <form class="header-search" id="header-search-form" action="shop.html">
+                <input type="hidden" name="v" value="shop-details">
+                <input type="search" id="book-search" aria-label="Search books by title or author"
+                    placeholder="Search books or authors…">
+                <button type="submit">Search</button>
+            </form>
+            <nav>
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="shop.html?v=shop-details">Shop</a></li>
+                    <li><a href="wishlist.html">Wishlist</a></li>
+                    <li><a href="cart.html">Cart <span class="nav-cart-count" id="nav-cart-count">0</span></a></li>
+                    <li><a class="nav-login" href="account.html">Login</a></li>
+                    <li><a class="active" href="about-contact.html">About &amp; Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="about-contact-page">
+
+        <section class="about-section">
+            <div class="container">
+                <p class="eyebrow">Our Story</p>
+
+                <h1>About Chapter One</h1>
+
+                <p class="about-intro">
+                    Every great journey begins with a story.
+                    At Chapter One, we believe that books open doors
+                    to new ideas, experiences, and possibilities.
+                </p>
+
+                <div class="about-content">
+                    <h2>Who We Are</h2>
+
+                    <p>
+                        Chapter One is an online bookstore created
+                        to make discovering and exploring books
+                        simple and enjoyable.
+                    </p>
+
+                    <p>
+                        Our platform allows readers to browse books
+                        from different genres, explore their favorite
+                        titles, and create a personal wishlist.
+                    </p>
+
+                    <p>
+                        Whether you enjoy fiction, educational books,
+                        or personal development, Chapter One is a place
+                        to discover your next favorite read.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section">
+            <div class="container">
+
+                <div class="section-heading">
+                    <p class="eyebrow">Get in Touch</p>
+                    <h2>Contact Us</h2>
+
+                    <p>
+                        Have a question, suggestion, or feedback?
+                        We would be happy to hear from you.
+                    </p>
+                </div>
+
+                <div class="contact-container">
+
+                    <div class="contact-info">
+                        <h3>Let's Talk</h3>
+
+                        <p>
+                            Use the contact form to send us your
+                            questions or feedback about Chapter One.
+                        </p>
+
+                        <p>
+                            We appreciate your interest and feedback
+                            as we continue improving our bookstore.
+                        </p>
+                    </div>
+
+                    <div class="contact-form-box">
+                        <h3>Send Us a Message</h3>
+
+                        <form id="contact-form">
+
+                            <div class="form-group">
+                                <label for="contact-name">Full Name</label>
+                                <input type="text" id="contact-name" placeholder="Enter your full name">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-email">Email Address</label>
+                                <input type="email" id="contact-email" placeholder="Enter your email">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-subject">Subject</label>
+                                <input type="text" id="contact-subject" placeholder="Enter the subject">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-text">Message</label>
+                                <textarea id="contact-text" rows="5"
+                                    placeholder="Write your message here..."></textarea>
+                            </div>
+
+                            <button type="button" class="contact-button" id="contact-submit">
+                                Send Message
+                            </button>
+
+                            <p id="contact-message"></p>
+
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Chapter One. COSC 333 Team Project.</p>
+        </div>
+    </footer>
+
+    <script src="js/cart-storage.js?v=2"></script>
+    <script src="js/header-search.js"></script>
+</body>
+
+</html>

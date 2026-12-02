@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chapter One | Account</title>
+
+    <link rel="stylesheet" href="css/style.css?v=store-polish">
+    <link rel="stylesheet" href="css/account.css">
+    <script src="js/account.js" defer></script>
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="index.html">
+        <img class="logo-book" src="images/chapter-one-logo.png" alt="">
+        <span class="logo-wordmark">
+          Chapter <span class="logo-one">One</span>
+          <span class="logo-tagline">Bookstore</span>
+        </span>
+      </a>
+
+      <form class="header-search" id="header-search-form" action="shop.html">
+        <input type="hidden" name="v" value="shop-details">
+        <input type="search" id="book-search" aria-label="Search books by title or author" placeholder="Search books or authors…">
+        <button type="submit">Search</button>
+      </form>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html?v=shop-details">Shop</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a href="cart.html">Cart <span class="nav-cart-count" id="nav-cart-count">0</span></a></li>
+          <li><a class="active nav-login" href="account.html">Login</a></li>
+          <li><a  href="about-contact.html">About &amp; Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+    <main class="account-page">
+
+        <div class="account-container">
+
+            <div class="account-heading">
+                <p class="eyebrow">Welcome to Chapter One</p>
+                <h1>Your Reading Journey Starts Here</h1>
+                <p>Sign in or create an account to join our reading community.</p>
+            </div>
+
+            <div class="account-box">
+
+                <div class="account-tabs">
+                    <button type="button" id="login-tab" class="active-tab">
+                        Login
+                    </button>
+
+                    <button type="button" id="signup-tab">
+                        Sign Up
+                    </button>
+                </div>
+
+                <!-- hayde krml l form tb3 l login -->
+                <div id="login-section">
+
+                    <h2>Welcome Back!</h2>
+                    <p>
+                        The password field
+                        checks length only. It does not verify a saved password.
+                    </p>
+                    <p>Login to your account.</p>
+
+                    <form id="login-form">
+                        <p id="login-message"></p>
+
+                        <div class="form-group">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" name="email" placeholder="Enter your email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" name="password"
+                                placeholder="Enter your password">
+                        </div>
+
+                        <button type="button" id="login-button" class="account-button">
+                            Login
+                        </button>
+
+                    </form>
+
+                    <p class="account-switch">
+                        Don't have an account?
+                        <a href="#" id="show-signup">Sign Up</a>
+                    </p>
+
+                </div>
+
+                <!-- hayde krml l form tb3 l sign up-->
+                <div id="signup-section" style="display: none;">
+
+                    <h2>Create an Account</h2>
+                    <p>
+                        passwords are not saved or verified.
+                    </p>
+                    <p>Join Chapter One and discover your next favorite book.</p>
+
+                    <form id="signup-form">
+                        <p id="signup-message"></p>
+                        <div class="form-group">
+                            <label for="signup-name">Full Name</label>
+                            <input type="text" id="signup-name" name="fullname" placeholder="Enter your full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-email">Email Address</label>
+                            <input type="email" id="signup-email" name="email" placeholder="Enter your email">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="signup-password">Password</label>
+                            <input type="password" id="signup-password" name="password" placeholder="Create a password">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm-password">Confirm Password</label>
+                            <input type="password" id="confirm-password" name="confirm-password"
+                                placeholder="Confirm your password">
+                        </div>
+
+                        <button type="button" id="signup-button" class="account-button">
+                            Create Account
+                        </button>
+
+                    </form>
+
+                    <p class="account-switch">
+                        Already have an account?
+                        <a href="#" id="show-login">Login</a>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 Chapter One. COSC 333 Team Project.</p>
+        </div>
+    </footer>
+
+    <script src="js/cart-storage.js?v=2"></script>
+    <script src="js/header-search.js"></script>
+</body>
+
+</html>
