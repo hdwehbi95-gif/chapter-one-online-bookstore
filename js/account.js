@@ -1,13 +1,11 @@
 
 const accountStorageKey = "chapterOneAccounts";
-
 let loginButton = document.getElementById("login-button");
 let loginForm = document.getElementById("login-form");
 let loginEmail = document.getElementById("login-email");
 let loginPassword = document.getElementById("login-password");
 let loginMessage = document.getElementById("login-message");
 let loginTab = document.getElementById("login-tab");
-
 let signupButton = document.getElementById("signup-button");
 let signupName = document.getElementById("signup-name");
 let signupEmail = document.getElementById("signup-email");
@@ -15,7 +13,6 @@ let signupPassword = document.getElementById("signup-password");
 let confirmPassword = document.getElementById("confirm-password");
 let signupMessage = document.getElementById("signup-message");
 let signupTab = document.getElementById("signup-tab");
-
 let loginSection = document.getElementById("login-section");
 let signupSection = document.getElementById("signup-section");
 let showSignup = document.getElementById("show-signup");
@@ -33,6 +30,10 @@ function isValidEmail(email) {
     let atPosition = email.indexOf("@");
 
     if (atPosition <= 0) {
+        return false;
+    }
+
+    if (email[email.length - 1] === ".") {
         return false;
     }
 

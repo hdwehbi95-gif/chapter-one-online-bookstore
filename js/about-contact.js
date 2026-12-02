@@ -17,6 +17,10 @@ function isValidEmail(email) {
         return false;
     }
 
+    if (email[email.length - 1] === ".") {
+        return false;
+    }
+
     let dotPosition = -1;
 
     for (let i = 0; i < email.length; i++) {
