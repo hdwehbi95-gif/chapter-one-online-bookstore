@@ -150,5 +150,49 @@ const books = [
     "price": "$15.00",
     priceValue: 15,
     "description": "A clever spider named Charlotte comes up with a plan to save her friend Wilbur."
+  },
+  {
+    id: 17,
+    title: "To Kill a Mockingbird",
+    author: "Harper Lee",
+    category: "Fiction",
+    image: "images/covers/to-kill-a-mockingbird.png",
+    angledCover: true,
+    price: "$15.00",
+    priceValue: 15,
+    description: "Scout Finch grows up in a small Alabama town as her father defends a man in a trial that divides their community."
+  },
+  {
+    id: 18,
+    title: "Harry Potter and the Goblet of Fire",
+    author: "J.K. Rowling",
+    category: "Adventure",
+    image: "images/covers/goblet-of-fire.png?v=2",
+    angledCover: true,
+    price: "$18.00",
+    priceValue: 18,
+    description: "Harry is unexpectedly chosen to compete in the Triwizard Tournament, where dangerous tasks hide a larger threat."
+  },
+  {
+    id: 19,
+    title: "Dracula",
+    author: "Bram Stoker",
+    category: "Horror",
+    image: "images/covers/dracula.png?v=2",
+    angledCover: true,
+    price: "$16.00",
+    priceValue: 16,
+    description: "After Count Dracula makes his way to England, a small group pieces together his plans and tries to stop him."
+  },
+  {
+    id: 20,
+    title: "Captain Underpants and the Tyrannical Retaliation of the Turbo Toilet 2000",
+    author: "Dav Pilkey",
+    category: "Fiction",
+    image: "images/covers/captain-underpants.png",
+    angledCover: true,
+    price: "$15.00",
+    priceValue: 15,
+    description: "George, Harold, and Captain Underpants face the return of the Turbo Toilet 2000."
   }
 ];

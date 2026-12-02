@@ -20,4 +20,21 @@ function addToCart(book) {
   }
 
   localStorage.setItem("chapterOneCart", JSON.stringify(cartItems));
+  updateNavCartCount(cartItems);
+}
+
+function updateNavCartCount(items) {
+  const badge = document.getElementById("nav-cart-count");
+  if (badge !== null) {
+    let quantity = 0;
+    for (let i = 0; i < items.length; i++) {
+      quantity = quantity + items[i].quantity;
+    }
+    badge.textContent = quantity;
+  }
+}
+
+const navSavedCart = localStorage.getItem("chapterOneCart");
+if (navSavedCart !== null) {
+  updateNavCartCount(JSON.parse(navSavedCart));
 }

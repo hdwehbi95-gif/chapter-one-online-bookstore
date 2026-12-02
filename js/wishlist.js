@@ -17,7 +17,7 @@ function createWishlistCard(book) {
 
   const cover = document.createElement("div");
   cover.className = "wishlist-cover";
-  cover.textContent = book.title;
+  showBookCover(cover, book);
 
   const info = document.createElement("div");
   info.className = "wishlist-info";
@@ -33,15 +33,32 @@ function createWishlistCard(book) {
   author.className = "wishlist-author";
   author.textContent = "by " + book.author;
 
+  const price = document.createElement("p");
+  price.className = "book-price";
+  price.textContent = book.price;
+
   const removeButton = document.createElement("button");
   removeButton.className = "wishlist-remove";
   removeButton.type = "button";
-  removeButton.textContent = "Remove " + book.title;
+  removeButton.textContent = "Remove";
   removeButton.addEventListener("click", function () {
     removeWishlistBook(book.id);
   });
 
-  info.append(category, title, author, removeButton);
+  const moveButton = document.createElement("button");
+  moveButton.className = "button";
+  moveButton.type = "button";
+  moveButton.textContent = "Move to Cart";
+  moveButton.addEventListener("click", function () {
+    addToCart(book);
+    removeWishlistBook(book.id);
+    document.getElementById("wishlist-status").textContent = book.title + " moved to cart.";
+  });
+
+  const actions = document.createElement("div");
+  actions.className = "wishlist-actions";
+  actions.append(moveButton, removeButton);
+  info.append(category, title, author, price, actions);
   card.append(cover, info);
   return card;
 }
@@ -63,6 +80,7 @@ function renderWishlist() {
 
   booksContainer.innerHTML = "";
   emptyMessage.hidden = savedBooks.length !== 0;
+  document.getElementById("wishlist-browse").hidden = savedBooks.length === 0;
 
   for (let i = 0; i < savedBooks.length; i++) {
     booksContainer.appendChild(createWishlistCard(savedBooks[i]));
