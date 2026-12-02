@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chapter One | Checkout</title>
+  <link rel="stylesheet" href="css/style.css?v=store-polish">
+  <link rel="stylesheet" href="css/wishlist.css?v=2">
+  <link rel="stylesheet" href="css/checkout.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a class="logo" href="index.html">
+        <img class="logo-book" src="images/chapter-one-logo.png" alt="">
+        <span class="logo-wordmark">
+          Chapter <span class="logo-one">One</span>
+          <span class="logo-tagline">Bookstore</span>
+        </span>
+      </a>
+      <form class="header-search" id="header-search-form" action="shop.html">
+        <input type="hidden" name="v" value="shop-details">
+        <input type="search" id="book-search" aria-label="Search books by title or author" placeholder="Search books or authors…">
+        <button type="submit">Search</button>
+      </form>
+      <nav>
+        <ul class="nav-list">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html?v=shop-details">Shop</a></li>
+          <li><a href="wishlist.html">Wishlist</a></li>
+          <li><a class="active" href="cart.html">Cart <span class="nav-cart-count" id="nav-cart-count">0</span></a></li>
+          <li><a class="nav-login" href="account.html">Login</a></li>
+          <li><a href="about-contact.html">About &amp; Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container checkout-page">
+    <section class="checkout-heading store-heading">
+      <p class="eyebrow">Almost yours</p>
+      <h1>Checkout</h1>
+      <p>Enter your delivery details and review your order.</p>
+    </section>
+
+    <section id="checkout-empty" class="checkout-empty" hidden>
+      <h2>Your cart is empty</h2>
+      <p>Browse the shop to find your next read.</p>
+      <a class="button" href="shop.html?v=shop-details">Browse Books</a>
+    </section>
+
+    <div class="checkout-layout" id="checkout-layout">
+      <form class="checkout-form" id="checkout-form">
+        <h2>Delivery details</h2>
+        <label for="customer-name">Full name</label>
+        <input type="text" id="customer-name" name="customer-name" required>
+
+        <label for="customer-email">Email address</label>
+        <input type="email" id="customer-email" name="customer-email" required>
+
+        <label for="customer-phone">Phone number</label>
+        <input type="tel" id="customer-phone" name="customer-phone" required>
+
+        <label for="customer-address">Delivery address</label>
+        <textarea id="customer-address" name="customer-address" rows="4" required></textarea>
+
+        <button class="button checkout-submit" type="submit">Place order</button>
+        <p id="checkout-message" class="checkout-message" role="status" aria-live="polite"></p>
+      </form>
+
+      <aside class="checkout-summary" aria-labelledby="checkout-summary-title">
+        <h2 id="checkout-summary-title">Order summary</h2>
+        <div id="checkout-items" class="checkout-items"></div>
+        <p class="checkout-total">
+          <span>Total</span>
+          <strong id="checkout-total">$0.00</strong>
+        </p>
+        <a class="checkout-back" href="cart.html">Return to cart</a>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>&copy; 2026 Chapter One. COSC 333 Team Project.</p>
+    </div>
+  </footer>
+
+  <script src="js/books.js"></script>
+  <script src="js/cart-storage.js?v=2"></script>
+  <script src="js/checkout.js"></script>
+  <script src="js/header-search.js"></script>
+</body>
+</html>
