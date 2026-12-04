@@ -161,4 +161,13 @@ function removeCartItem(bookId) {
   renderCart();
 }
 
-renderCart();
+async function loadCart() {
+  const loaded = await loadBooks();
+  if (!loaded) {
+    return;
+  }
+
+  renderCart();
+}
+
+loadCart();

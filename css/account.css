@@ -1,149 +1,202 @@
 .account-page {
-    padding: 60px 0;
+    display: flex;
+    align-items: center;
+    padding: 40px 0 56px;
 }
 
 .account-container {
-    width: 90%;
-    max-width: 500px;
-    margin: 0 auto;
+    display: flex;
+    align-items: stretch;
+    gap: 24px;
+}
+
+.account-heading,
+.account-box {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #17123b;
+    border-radius: 14px;
+    box-shadow: 3px 3px 0 #17123b;
 }
 
 .account-heading {
+    background-color: #00aeb5;
+    border-bottom: 3px solid #ffd23f;
+    padding: 28px;
     text-align: center;
-    margin-bottom: 30px;
 }
 
-.account-heading h1 {
-    font-size: 36px;
-    margin: 12px 0;
+.account-intro {
+    font-size: 18px;
 }
 
-.account-heading p {
+.account-heading .eyebrow {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background-color: #ffd23f;
     color: #17123b;
 }
 
-.account-box {
-    background-color: #ffffff;
-    border: 3px solid #17123b;
+.account-heading h1 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.account-benefits {
+    margin-top: 20px;
+    padding: 16px;
     border-radius: 14px;
-    box-shadow: 8px 8px 0 #00aeb5;
-    overflow: hidden;
+    background-color: #fff7e8;
+    list-style: none;
+    text-align: left;
+}
+
+.account-benefits li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.account-benefits li + li {
+    margin-top: 12px;
+}
+
+.account-benefit-number {
+    display: flex;
+    flex: 0 0 32px;
+    align-items: center;
+    justify-content: center;
+    height: 32px;
+    border-radius: 50%;
+    background-color: #ffd23f;
+    font-weight: bold;
+}
+
+.benefit-pink {
+    background-color: #ff4f87;
+}
+
+.benefit-teal {
+    background-color: #00aeb5;
+}
+
+.account-box {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 22px;
+    background-color: #ffffff;
 }
 
 .account-tabs {
     display: flex;
+    gap: 6px;
+    padding: 5px;
     background-color: #fff7e8;
-    border-bottom: 3px solid #17123b;
+    border: 1px solid #17123b;
+    border-radius: 24px;
 }
 
 .account-tabs button {
-    width: 50%;
+    flex: 1 1 0;
+    min-width: 0;
     background-color: #fff7e8;
-    border: none;
+    border: 0;
+    border-radius: 20px;
     color: #17123b;
     cursor: pointer;
-    font-size: 17px;
+    font: inherit;
     font-weight: bold;
-    padding: 16px;
+    padding: 8px 12px;
 }
 
-.account-tabs button:hover {
+.account-tabs button:hover,
+.account-tabs .active-tab {
     background-color: #ffd23f;
 }
 
-.account-tabs .active-tab {
-    background-color: #00aeb5;
-    color: #ffffff;
+.account-tabs button:focus {
+    box-shadow: 0 0 0 1px #17123b;
 }
 
 #login-section,
 #signup-section {
-    padding: 30px;
+    margin-top: 16px;
 }
 
-#login-section h2,
-#signup-section h2 {
-    color: #00aeb5;
+.account-box h2 {
     font-size: 28px;
-    margin-bottom: 5px;
+    margin-bottom: 10px;
 }
 
-#login-section>p,
-#signup-section>p {
-    margin-bottom: 22px;
+.account-passwords {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.form-group {
-    margin-bottom: 18px;
+.account-passwords .form-group {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
-.form-group label {
+.account-box .form-group {
+    margin-bottom: 12px;
+}
+
+.account-box label {
     display: block;
     font-weight: bold;
-    margin-bottom: 7px;
-}
-
-.form-group input {
-    width: 100%;
-    border: 2px solid #17123b;
-    border-radius: 8px;
-    background-color: #ffffff;
-    color: #17123b;
-    font-size: 15px;
-    padding: 12px;
-}
-
-.form-group input:focus {
-    border-color: #00aeb5;
-    outline: none;
+    margin-bottom: 4px;
 }
 
 .account-button {
     width: 100%;
-    background-color: #ff4f87;
-    border: 3px solid #17123b;
-    border-radius: 24px;
-    box-shadow: 4px 4px 0 #17123b;
-    color: #ffffff;
-    cursor: pointer;
-    font-size: 17px;
-    font-weight: bold;
-    margin-top: 8px;
-    padding: 12px;
+    border: 1px solid #17123b;
 }
 
-.account-button:hover {
-    background-color: #00aeb5;
-    color: #17123b;
-}
-
-.account-switch {
-    margin-top: 22px;
+.account-switch,
+.account-note {
+    margin-top: 12px;
     text-align: center;
 }
 
 .account-switch a {
-    color: #ff286f;
+    color: #a70b46;
     font-weight: bold;
 }
 
-.account-switch a:hover {
+.account-switch a:hover,
+.account-switch a:focus {
     text-decoration: underline;
 }
 
-@media (max-width: 600px) {
+.account-note {
+    margin-top: 20px;
+    padding-top: 10px;
+    border-top: 1px solid #ded4c1;
+    color: #514d6a;
+    font-size: 13px;
+}
 
-    .account-page {
-        padding: 35px 0;
+@media (max-width: 420px) {
+    .account-passwords {
+        display: block;
+    }
+}
+
+@media (max-width: 760px) {
+    .account-container {
+        flex-direction: column;
+    }
+
+    .account-heading,
+    .account-box {
+        width: 100%;
     }
 
     .account-heading h1 {
-        font-size: 28px;
+        font-size: 30px;
     }
-
-    #login-section,
-    #signup-section {
-        padding: 22px;
-    }
-
 }

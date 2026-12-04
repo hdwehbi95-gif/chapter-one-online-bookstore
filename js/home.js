@@ -50,5 +50,14 @@ function renderHomeBooks(containerId, bookIds, isNewArrival) {
   }
 }
 
-renderHomeBooks("featured-books", [3, 9, 12], false);
-renderHomeBooks("new-arrivals", [14, 15, 16], true);
+async function loadHomeCatalogue() {
+  const loaded = await loadBooks();
+  if (!loaded) {
+    return;
+  }
+
+  renderHomeBooks("featured-books", [3, 9, 12, 4], false);
+  renderHomeBooks("new-arrivals", [14, 15, 16, 13], true);
+}
+
+loadHomeCatalogue();

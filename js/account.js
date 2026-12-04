@@ -72,11 +72,8 @@ function showLoginForm() {
     loginSection.style.display = "block";
     signupSection.style.display = "none";
 
-    loginTab.style.backgroundColor = "#00aeb5";
-    loginTab.style.color = "#ffffff";
-
-    signupTab.style.backgroundColor = "#fff7e8";
-    signupTab.style.color = "#17123b";
+    loginTab.classList.add("active-tab");
+    signupTab.classList.remove("active-tab");
 }
 
 
@@ -85,11 +82,8 @@ function showSignupForm() {
     loginSection.style.display = "none";
     signupSection.style.display = "block";
 
-    signupTab.style.backgroundColor = "#00aeb5";
-    signupTab.style.color = "#ffffff";
-
-    loginTab.style.backgroundColor = "#fff7e8";
-    loginTab.style.color = "#17123b";
+    signupTab.classList.add("active-tab");
+    loginTab.classList.remove("active-tab");
 }
 
 

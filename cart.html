@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chapter One | Cart</title>
-  <link rel="stylesheet" href="css/style.css?v=store-polish">
-  <link rel="stylesheet" href="css/wishlist.css?v=2">
-  <link rel="stylesheet" href="css/cart.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=search-gap">
+  <link rel="stylesheet" href="css/wishlist.css?v=finishing">
+  <link rel="stylesheet" href="css/cart.css?v=finishing">
 </head>
 <body>
   <header class="site-header">
@@ -18,20 +18,21 @@
           <span class="logo-tagline">Bookstore</span>
         </span>
       </a>
-      <form class="header-search" id="header-search-form" action="shop.html">
-        <input type="hidden" name="v" value="shop-details">
-        <input type="search" id="book-search" aria-label="Search books by title or author" placeholder="Search books or authors…">
-        <button type="submit">Search</button>
-      </form>
       <nav>
         <ul class="nav-list">
+          <li><button class="header-search-toggle" id="header-search-toggle" type="button" aria-label="Search" aria-controls="header-search-form"><img id="header-search-icon" src="images/search-icon.png" alt=""></button></li>
           <li><a href="index.html">Home</a></li>
           <li><a href="shop.html?v=shop-details">Shop</a></li>
           <li><a href="wishlist.html">Wishlist</a></li>
           <li><a class="active" href="cart.html">Cart <span class="nav-cart-count" id="nav-cart-count">0</span></a></li>
-          <li><a class="nav-login" href="account.html">Login</a></li>
           <li><a href="about-contact.html">About &amp; Contact</a></li>
+          <li><a class="nav-login" href="account.html">Login</a></li>
         </ul>
+        <form class="header-search" id="header-search-form" action="shop.html">
+          <input type="hidden" name="v" value="shop-details">
+          <input type="search" id="book-search" aria-label="Search books by title or author" placeholder="Search books or authors…">
+          <button type="submit" id="header-search-submit">Search</button>
+        </form>
       </nav>
     </div>
   </header>
@@ -74,10 +75,10 @@
     </div>
   </footer>
 
-  <script src="js/books.js"></script>
+  <script src="js/load-books.js?v=local-covers"></script>
   <script src="js/book-cover.js"></script>
   <script src="js/cart-storage.js?v=2"></script>
-  <script src="js/cart.js?v=4"></script>
-  <script src="js/header-search.js"></script>
+  <script src="js/cart.js?v=json-catalogue"></script>
+  <script src="js/header-search.js?v=aligned-search"></script>
 </body>
 </html>

@@ -148,14 +148,31 @@ function updateCatalogue() {
   }
 }
 
-const headerSearchText = sessionStorage.getItem("chapterOneSearch");
-if (headerSearchText !== null) {
-  searchInput.value = headerSearchText;
-  sessionStorage.setItem("chapterOneSearch", "");
+async function loadShopCatalogue() {
+  const loaded = await loadBooks();
+  if (!loaded) {
+    return;
+  }
+
+  const headerSearchText = sessionStorage.getItem("chapterOneSearch");
+  if (headerSearchText !== null) {
+    searchInput.value = headerSearchText;
+    sessionStorage.setItem("chapterOneSearch", "");
+  }
+
+  if (searchInput.value.trim() !== "") {
+    openHeaderSearch();
+  }
+
+  searchInput.addEventListener("input", updateCatalogue);
+  genreSelect.addEventListener("change", updateCatalogue);
+  sortSelect.addEventListener("change", updateCatalogue);
+  updateCatalogue();
 }
 
-searchInput.addEventListener("input", updateCatalogue);
-document.getElementById("shop-search-button").addEventListener("click", updateCatalogue);
-genreSelect.addEventListener("change", updateCatalogue);
-sortSelect.addEventListener("change", updateCatalogue);
-updateCatalogue();
+document.getElementById("header-search-form").addEventListener("submit", function (event) {
+  event.preventDefault();
+  updateCatalogue();
+});
+
+loadShopCatalogue();

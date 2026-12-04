@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chapter One | About & Contact</title>
 
-    <link rel="stylesheet" href="css/style.css?v=store-polish">
-    <link rel="stylesheet" href="css/about-contact.css">
-    <script src="js/about-contact.js" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=search-gap">
+    <link rel="stylesheet" href="css/about-contact.css?v=about-contrast">
+    <script src="js/about-contact.js?v=json-catalogue" defer></script>
 </head>
 
 <body>
@@ -23,21 +23,21 @@
                 </span>
             </a>
 
-            <form class="header-search" id="header-search-form" action="shop.html">
-                <input type="hidden" name="v" value="shop-details">
-                <input type="search" id="book-search" aria-label="Search books by title or author"
-                    placeholder="Search books or authors…">
-                <button type="submit">Search</button>
-            </form>
             <nav>
                 <ul class="nav-list">
+                    <li><button class="header-search-toggle" id="header-search-toggle" type="button" aria-label="Search" aria-controls="header-search-form"><img id="header-search-icon" src="images/search-icon.png" alt=""></button></li>
                     <li><a href="index.html">Home</a></li>
                     <li><a href="shop.html?v=shop-details">Shop</a></li>
                     <li><a href="wishlist.html">Wishlist</a></li>
                     <li><a href="cart.html">Cart <span class="nav-cart-count" id="nav-cart-count">0</span></a></li>
-                    <li><a class="nav-login" href="account.html">Login</a></li>
                     <li><a class="active" href="about-contact.html">About &amp; Contact</a></li>
+                    <li><a class="nav-login" href="account.html">Login</a></li>
                 </ul>
+              <form class="header-search" id="header-search-form" action="shop.html">
+                <input type="hidden" name="v" value="shop-details">
+                <input type="search" id="book-search" aria-label="Search books by title or author" placeholder="Search books or authors…">
+                <button type="submit" id="header-search-submit">Search</button>
+              </form>
             </nav>
         </div>
     </header>
@@ -46,39 +46,64 @@
 
         <section class="about-section">
             <div class="container">
-                <p class="eyebrow">Our Story</p>
+                <div class="section-heading store-heading about-banner">
+                    <div class="about-banner-ring" aria-hidden="true"></div>
+                    <div class="about-banner-copy">
+                        <p class="eyebrow">Our Story</p>
 
-                <h1>About Chapter One</h1>
+                        <h1>About Chapter One</h1>
 
-                <p class="about-intro">
-                    Every great journey begins with a story.
-                    At Chapter One, we believe that books open doors
-                    to new ideas, experiences, and possibilities.
-                </p>
+                        <p class="about-intro">
+                            Find your next favorite read at Chapter One.
+                        </p>
+                    </div>
+                </div>
 
-                <div class="about-content">
-                    <h2>Who We Are</h2>
+                <div class="about-overview">
+                    <section class="about-content">
+                        <h2>Our Story</h2>
+                        <p>We built Chapter One to make it easier to find a book you want to open as soon as you get home. We wanted a place where young readers, families, and anyone looking for a good story could browse at their own pace.</p>
+                        <p>The name comes from the first chapter, when you meet the characters and decide whether to turn the page. We wanted choosing a book to feel like that, too.</p>
+                    </section>
 
-                    <p>
-                        Chapter One is an online bookstore created
-                        to make discovering and exploring books
-                        simple and enjoyable.
-                    </p>
-
-                    <p>
-                        Our platform allows readers to browse books
-                        from different genres, explore their favorite
-                        titles, and create a personal wishlist.
-                    </p>
-
-                    <p>
-                        Whether you enjoy fiction, educational books,
-                        or personal development, Chapter One is a place
-                        to discover your next favorite read.
-                    </p>
+                    <section class="about-content about-offer">
+                        <h2>What We Offer</h2>
+                        <p>Our shelves span fiction, horror, and adventure, from illustrated favorites to classic novels. Save a title to your wishlist for later, or add it to your cart to review it before checkout.</p>
+                    </section>
                 </div>
             </div>
         </section>
+
+        <section class="about-guide">
+            <div class="container">
+                    <h2>How It Works</h2>
+                    <ol class="about-steps">
+                        <li><span class="about-step-number" aria-hidden="true">1</span><h3>Browse</h3><p>Search by title or author, or narrow the Shop by genre.</p></li>
+                        <li><span class="about-step-number step-pink" aria-hidden="true">2</span><h3>Save</h3><p>Tap the heart on a book to keep it in your wishlist.</p></li>
+                        <li><span class="about-step-number step-teal" aria-hidden="true">3</span><h3>Shop</h3><p>Add books to your cart and review your quantities before checkout.</p></li>
+                    </ol>
+            </div>
+        </section>
+
+        <section class="about-glance">
+            <div class="container">
+                <div class="section-heading about-glance-heading">
+                    <p class="eyebrow">The collection</p>
+                    <h2>At a Glance</h2>
+                </div>
+                <ul class="about-stats">
+                    <li><strong id="about-total"></strong>Books in the catalogue</li>
+                    <li><strong id="about-fiction"></strong>Fiction books</li>
+                    <li><strong id="about-horror"></strong>Horror books</li>
+                    <li><strong id="about-adventure"></strong>Adventure books</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="about-mission">
+            <div class="about-mission-accent" aria-hidden="true"></div>
+            <p class="container">“We want every reader to find a book worth turning the page for.”</p>
+        </div>
 
         <section class="contact-section">
             <div class="container">
@@ -87,10 +112,6 @@
                     <p class="eyebrow">Get in Touch</p>
                     <h2>Contact Us</h2>
 
-                    <p>
-                        Have a question, suggestion, or feedback?
-                        We would be happy to hear from you.
-                    </p>
                 </div>
 
                 <div class="contact-container">
@@ -99,29 +120,31 @@
                         <h3>Let's Talk</h3>
 
                         <p>
-                            Use the contact form to send us your
-                            questions or feedback about Chapter One.
+                            Have a book suggestion or a question about the store?
+                            We'd love to hear from you.
                         </p>
-
-                        <p>
-                            We appreciate your interest and feedback
-                            as we continue improving our bookstore.
-                        </p>
+                        <ul>
+                            <li><span aria-hidden="true">•</span> Book suggestions</li>
+                            <li><span aria-hidden="true">•</span> Wishlist or cart questions</li>
+                            <li><span aria-hidden="true">•</span> General feedback</li>
+                        </ul>
                     </div>
 
                     <div class="contact-form-box">
                         <h3>Send Us a Message</h3>
+                        <p id="contact-message" role="status" hidden></p>
 
                         <form id="contact-form">
 
-                            <div class="form-group">
-                                <label for="contact-name">Full Name</label>
-                                <input type="text" id="contact-name" placeholder="Enter your full name">
-                            </div>
-
-                            <div class="form-group">
-                                <label for="contact-email">Email Address</label>
-                                <input type="email" id="contact-email" placeholder="Enter your email">
+                            <div class="contact-fields">
+                                <div class="form-group">
+                                    <label for="contact-name">Full Name</label>
+                                    <input type="text" id="contact-name" placeholder="Enter your full name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contact-email">Email Address</label>
+                                    <input type="email" id="contact-email" placeholder="Enter your email">
+                                </div>
                             </div>
 
                             <div class="form-group">
@@ -131,15 +154,13 @@
 
                             <div class="form-group">
                                 <label for="contact-text">Message</label>
-                                <textarea id="contact-text" rows="5"
+                                <textarea id="contact-text" rows="3"
                                     placeholder="Write your message here..."></textarea>
                             </div>
 
-                            <button type="button" class="contact-button" id="contact-submit">
+                            <button type="button" class="button contact-button" id="contact-submit">
                                 Send Message
                             </button>
-
-                            <p id="contact-message"></p>
 
                         </form>
                     </div>
@@ -156,8 +177,9 @@
         </div>
     </footer>
 
+    <script src="js/load-books.js?v=local-covers"></script>
     <script src="js/cart-storage.js?v=2"></script>
-    <script src="js/header-search.js"></script>
+    <script src="js/header-search.js?v=aligned-search"></script>
 </body>
 
 </html>
