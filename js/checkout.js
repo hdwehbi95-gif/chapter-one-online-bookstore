@@ -73,4 +73,14 @@ function placeOrder(event) {
 }
 
 document.getElementById("checkout-form").addEventListener("submit", placeOrder);
-renderCheckoutSummary();
+
+async function loadCheckout() {
+  const loaded = await loadBooks();
+  if (!loaded) {
+    return;
+  }
+
+  renderCheckoutSummary();
+}
+
+loadCheckout();

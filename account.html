@@ -6,9 +6,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Chapter One | Account</title>
 
-    <link rel="stylesheet" href="css/style.css?v=store-polish">
-    <link rel="stylesheet" href="css/account.css">
-    <script src="js/account.js" defer></script>
+    <link rel="stylesheet" href="css/style.css?v=search-gap">
+    <link rel="stylesheet" href="css/account.css?v=account-layout">
+    <script src="js/account.js?v=finishing" defer></script>
 </head>
 
 <body>
@@ -23,32 +23,47 @@
         </span>
       </a>
 
-      <form class="header-search" id="header-search-form" action="shop.html">
-        <input type="hidden" name="v" value="shop-details">
-        <input type="search" id="book-search" aria-label="Search books by title or author" placeholder="Search books or authors…">
-        <button type="submit">Search</button>
-      </form>
       <nav>
         <ul class="nav-list">
+          <li><button class="header-search-toggle" id="header-search-toggle" type="button" aria-label="Search" aria-controls="header-search-form"><img id="header-search-icon" src="images/search-icon.png" alt=""></button></li>
           <li><a href="index.html">Home</a></li>
           <li><a href="shop.html?v=shop-details">Shop</a></li>
           <li><a href="wishlist.html">Wishlist</a></li>
           <li><a href="cart.html">Cart <span class="nav-cart-count" id="nav-cart-count">0</span></a></li>
-          <li><a class="active nav-login" href="account.html">Login</a></li>
           <li><a  href="about-contact.html">About &amp; Contact</a></li>
+          <li><a class="active nav-login" href="account.html">Login</a></li>
         </ul>
+        <form class="header-search" id="header-search-form" action="shop.html">
+          <input type="hidden" name="v" value="shop-details">
+          <input type="search" id="book-search" aria-label="Search books by title or author" placeholder="Search books or authors…">
+          <button type="submit" id="header-search-submit">Search</button>
+        </form>
       </nav>
     </div>
   </header>
 
     <main class="account-page">
 
-        <div class="account-container">
+        <div class="container account-container">
 
             <div class="account-heading">
                 <p class="eyebrow">Welcome to Chapter One</p>
                 <h1>Your Reading Journey Starts Here</h1>
-                <p>Sign in or create an account to join our reading community.</p>
+                <p class="account-intro">Sign in or create an account to join our reading community.</p>
+                <ol class="account-benefits">
+                    <li>
+                        <span class="account-benefit-number" aria-hidden="true">1</span>
+                        <div><strong>Find books by genre</strong><p>Explore fiction, horror, and adventure in the Shop.</p></div>
+                    </li>
+                    <li>
+                        <span class="account-benefit-number benefit-pink" aria-hidden="true">2</span>
+                        <div><strong>Save a wishlist</strong><p>Keep the books you want to come back to.</p></div>
+                    </li>
+                    <li>
+                        <span class="account-benefit-number benefit-teal" aria-hidden="true">3</span>
+                        <div><strong>Keep a cart</strong><p>Review your picks and quantities before checkout.</p></div>
+                    </li>
+                </ol>
             </div>
 
             <div class="account-box">
@@ -67,11 +82,6 @@
                 <div id="login-section">
 
                     <h2>Welcome Back!</h2>
-                    <p>
-                        The password field
-                        checks length only. It does not verify a saved password.
-                    </p>
-                    <p>Login to your account.</p>
 
                     <form id="login-form">
                         <p id="login-message"></p>
@@ -87,7 +97,7 @@
                                 placeholder="Enter your password">
                         </div>
 
-                        <button type="button" id="login-button" class="account-button">
+                        <button type="button" id="login-button" class="button account-button">
                             Login
                         </button>
 
@@ -104,10 +114,6 @@
                 <div id="signup-section" style="display: none;">
 
                     <h2>Create an Account</h2>
-                    <p>
-                        passwords are not saved or verified.
-                    </p>
-                    <p>Join Chapter One and discover your next favorite book.</p>
 
                     <form id="signup-form">
                         <p id="signup-message"></p>
@@ -121,18 +127,20 @@
                             <input type="email" id="signup-email" name="email" placeholder="Enter your email">
                         </div>
 
-                        <div class="form-group">
-                            <label for="signup-password">Password</label>
-                            <input type="password" id="signup-password" name="password" placeholder="Create a password">
+                        <div class="account-passwords">
+                            <div class="form-group">
+                                <label for="signup-password">Password</label>
+                                <input type="password" id="signup-password" name="password" placeholder="Create a password">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="confirm-password">Confirm Password</label>
+                                <input type="password" id="confirm-password" name="confirm-password"
+                                    placeholder="Confirm your password">
+                            </div>
                         </div>
 
-                        <div class="form-group">
-                            <label for="confirm-password">Confirm Password</label>
-                            <input type="password" id="confirm-password" name="confirm-password"
-                                placeholder="Confirm your password">
-                        </div>
-
-                        <button type="button" id="signup-button" class="account-button">
+                        <button type="button" id="signup-button" class="button account-button">
                             Create Account
                         </button>
 
@@ -145,6 +153,7 @@
 
                 </div>
 
+                <p class="account-note">Class demo. Use sample information. Passwords are neither saved nor verified.</p>
             </div>
 
         </div>
@@ -158,7 +167,7 @@
     </footer>
 
     <script src="js/cart-storage.js?v=2"></script>
-    <script src="js/header-search.js"></script>
+    <script src="js/header-search.js?v=aligned-search"></script>
 </body>
 
 </html>

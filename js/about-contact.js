@@ -1,4 +1,28 @@
 
+function countBooksByGenre(genre) {
+    let count = 0;
+    for (let i = 0; i < books.length; i++) {
+        if (books[i].category === genre) {
+            count = count + 1;
+        }
+    }
+    return count;
+}
+
+async function loadAboutStats() {
+  const loaded = await loadBooks();
+  if (!loaded) {
+    return;
+  }
+
+  document.getElementById("about-total").textContent = books.length;
+  document.getElementById("about-fiction").textContent = countBooksByGenre("Fiction");
+  document.getElementById("about-horror").textContent = countBooksByGenre("Horror");
+  document.getElementById("about-adventure").textContent = countBooksByGenre("Adventure");
+}
+
+loadAboutStats();
+
 let contactName = document.getElementById("contact-name");
 let contactEmail = document.getElementById("contact-email");
 let contactSubject = document.getElementById("contact-subject");
@@ -53,6 +77,7 @@ function isValidEmail(email) {
 
 // Validate lal contact info
 function validateContactForm() {
+    contactMessage.hidden = false;
     let name = contactName.value.trim();
     let email = contactEmail.value.trim().toLowerCase();
     let subject = contactSubject.value.trim();
@@ -75,7 +100,7 @@ function validateContactForm() {
     }
     else {
         contactMessage.textContent =
-            "Your message has been completed successfully!";
+            "Thanks for filling out the form! Your message is complete. This demo does not send messages.";
 
         contactName.value = "";
         contactEmail.value = "";

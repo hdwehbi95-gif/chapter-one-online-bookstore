@@ -62,9 +62,9 @@
 
 .wishlist-card {
   background-color: #ffffff;
-  border: 2px solid #17123b;
+  border: 1px solid #17123b;
   border-radius: 14px;
-  box-shadow: 6px 6px 0 #17123b;
+  box-shadow: 3px 3px 0 #17123b;
   display: flex;
   flex-direction: column;
   max-width: 280px;
@@ -132,13 +132,13 @@
 
 .wishlist-remove {
   background-color: #fff7e8;
-  border: 2px solid #17123b;
+  border: 1px solid #17123b;
   color: #17123b;
 }
 
 .wishlist-toggle {
   background-color: #fff7e8;
-  border: 2px solid #17123b;
+  border: 1px solid #17123b;
   box-shadow: 3px 3px 0 #17123b;
   color: #17123b;
   margin-top: 14px;

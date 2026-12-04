@@ -105,6 +105,13 @@ function removeWishlistBook(bookId) {
   renderWishlist();
 }
 
-renderWishlist();
+async function loadWishlist() {
+  const loaded = await loadBooks();
+  if (!loaded) {
+    return;
+  }
 
+  renderWishlist();
+}
 
+loadWishlist();
