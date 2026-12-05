@@ -167,6 +167,7 @@ a {
   font-weight: bold;
 }
 
+/* Place search outside the navigation layout so opening it does not move the links. */
 .header-search {
   position: absolute;
   z-index: 1;
@@ -272,6 +273,7 @@ textarea:focus {
   border-radius: 50%;
 }
 
+/* Put the hero text and book display side by side when there is room. */
 .hero-content {
   display: flex;
   align-items: center;
@@ -448,6 +450,7 @@ h1 {
   justify-content: center;
 }
 
+/* Use the same card spacing for Featured Books and New Arrivals. */
 .home-book-grid {
   flex-wrap: wrap;
   gap: 24px;
@@ -587,6 +590,7 @@ h1 {
   text-align: center;
 }
 
+/* Group the catalogue controls and result count above the book grid. */
 .shop-controls {
   display: flex;
   flex-wrap: wrap;
@@ -722,6 +726,7 @@ a.book-cover:focus {
   border-color: #17123b;
 }
 
+/* Keep the wishlist action in the cover corner so it takes up no space below the title. */
 .wishlist-heart {
   position: absolute;
   top: 10px;

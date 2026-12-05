@@ -45,6 +45,7 @@ function createWishlistCard(book) {
     removeWishlistBook(book.id);
   });
 
+  // Add the book to Cart first, then remove it from Wishlist and show a confirmation.
   const moveButton = document.createElement("button");
   moveButton.className = "button";
   moveButton.type = "button";
@@ -105,6 +106,7 @@ function removeWishlistBook(bookId) {
   renderWishlist();
 }
 
+// Load the catalogue first so saved IDs can be rendered as full book cards.
 async function loadWishlist() {
   const loaded = await loadBooks();
   if (!loaded) {

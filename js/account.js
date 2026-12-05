@@ -72,6 +72,7 @@ function showLoginForm() {
     loginSection.style.display = "block";
     signupSection.style.display = "none";
 
+    // The active class controls the yellow tab style in CSS when the login form is shown.
     loginTab.classList.add("active-tab");
     signupTab.classList.remove("active-tab");
 }
@@ -82,6 +83,7 @@ function showSignupForm() {
     loginSection.style.display = "none";
     signupSection.style.display = "block";
 
+    // Send the active style to Sign Up while the sign-up form is visible.
     signupTab.classList.add("active-tab");
     loginTab.classList.remove("active-tab");
 }

@@ -1,9 +1,11 @@
+// Build one clickable card from a book object. Featured and New Arrivals reuse the same card layout.
 function createHomeBookCard(book, isNewArrival) {
   const card = document.createElement("article");
   card.className = "book-card";
 
   const link = document.createElement("a");
   link.href = "book-details.html?v=shop-details";
+  // Store the book ID for this tab so Book Details can find the selected record after navigation.
   link.addEventListener("click", function () {
     sessionStorage.setItem("chapterOneSelectedBook", JSON.stringify(book.id));
   });
@@ -27,6 +29,7 @@ function createHomeBookCard(book, isNewArrival) {
   info.append(title, author, price);
 
   link.append(cover, info);
+  // Only the New Arrivals section adds a New badge to the cover.
   if (isNewArrival) {
     const badge = document.createElement("span");
     badge.className = "home-new-badge";
@@ -38,6 +41,7 @@ function createHomeBookCard(book, isNewArrival) {
   return card;
 }
 
+// Look up the chosen IDs in the catalogue and render in the order set for this section.
 function renderHomeBooks(containerId, bookIds, isNewArrival) {
   const container = document.getElementById(containerId);
 
@@ -50,6 +54,7 @@ function renderHomeBooks(containerId, bookIds, isNewArrival) {
   }
 }
 
+// Wait for books.json before rendering. Keep the section lists as IDs so the catalogue stays the source of book information.
 async function loadHomeCatalogue() {
   const loaded = await loadBooks();
   if (!loaded) {

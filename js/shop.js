@@ -1,5 +1,6 @@
 let wishlistMessageTimer;
 
+// The cover and title use the same link behavior. Session storage tells Book Details which book to show.
 function createBookDetailsLink(bookId) {
   const link = document.createElement("a");
   link.href = "book-details.html?v=shop-details";
@@ -9,6 +10,7 @@ function createBookDetailsLink(bookId) {
   return link;
 }
 
+// Build the cover, text, Wishlist heart and cart button from one catalogue record.
 function createBookCard(book) {
   const card = document.createElement("article");
   card.className = "book-card";
@@ -37,6 +39,7 @@ function createBookCard(book) {
   price.className = "book-price";
   price.textContent = book.price;
 
+  // Show the saved state on the heart immediately. Clicking it updates the saved IDs and the current button.
   const wishlistButton = document.createElement("button");
   wishlistButton.type = "button";
   updateWishlistHeart(wishlistButton, book, isBookSaved(book.id));
@@ -44,6 +47,7 @@ function createBookCard(book) {
     toggleWishlist(book, wishlistButton);
   });
 
+  // Use the shared cart function so repeated clicks increase the quantity for the same book.
   const cartButton = document.createElement("button");
   cartButton.className = "wishlist-toggle cart-toggle";
   cartButton.type = "button";
@@ -61,6 +65,7 @@ function createBookCard(book) {
   return card;
 }
 
+// Replace the old cards whenever the search, genre or sort changes so only the current matches appear.
 function renderBooks(bookList) {
   const container = document.getElementById("booksContainer");
   container.innerHTML = "";
@@ -70,6 +75,7 @@ function renderBooks(bookList) {
   }
 }
 
+// Update the saved book and show brief feedback while keeping the current filters and button focus.
 function toggleWishlist(book, button) {
   const saved = toggleBookWishlist(book, button);
   const feedback = document.getElementById("wishlist-feedback");
@@ -80,6 +86,7 @@ function toggleWishlist(book, button) {
     feedback.textContent = book.title + " added to your wishlist.";
   }
 
+  // The timer should only clear its own message. A later click might have already replaced it.
   const feedbackMessage = feedback.textContent;
   setTimeout(function () {
     if (feedback.textContent === feedbackMessage) {
@@ -94,6 +101,7 @@ const genreSelect = document.getElementById("book-genre");
 const sortSelect = document.getElementById("book-sort");
 const resultsMessage = document.getElementById("shop-results");
 
+// Compare neighboring titles and swap them when they are out of order. Only the filtered list is rearranged.
 function sortByTitle(bookList, sortOrder) {
   if (sortOrder === "") {
     return;
@@ -114,6 +122,7 @@ function sortByTitle(bookList, sortOrder) {
   }
 }
 
+// Match the search against title or author, then require the selected genre when one is set.
 function updateCatalogue() {
   const searchText = searchInput.value.trim().toLowerCase();
   const selectedGenre = genreSelect.value;
@@ -133,6 +142,7 @@ function updateCatalogue() {
   sortByTitle(matchingBooks, sortSelect.value);
   renderBooks(matchingBooks);
 
+  // Use the final number of matching books for the status text, including the selected genre when applicable.
   if (selectedGenre !== "") {
     if (matchingBooks.length === 1) {
       resultsMessage.textContent = "1 book in " + selectedGenre;
@@ -148,6 +158,7 @@ function updateCatalogue() {
   }
 }
 
+// Wait for the catalogue before filtering. Restore a search sent from another page once and then clear the handoff value.
 async function loadShopCatalogue() {
   const loaded = await loadBooks();
   if (!loaded) {
@@ -170,6 +181,7 @@ async function loadShopCatalogue() {
   updateCatalogue();
 }
 
+// On Shop, submitting the header form updates the current results instead of opening another copy of the page.
 document.getElementById("header-search-form").addEventListener("submit", function (event) {
   event.preventDefault();
   updateCatalogue();

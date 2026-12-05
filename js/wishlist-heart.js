@@ -1,3 +1,4 @@
+// Use an outlined heart for unsaved books and a filled heart for saved books. The label gives the button a clear name for screen readers.
 function updateWishlistHeart(button, book, saved) {
   if (saved) {
     button.className = "wishlist-heart wishlist-heart-saved";
@@ -11,6 +12,7 @@ function updateWishlistHeart(button, book, saved) {
   button.getElementsByClassName("wishlist-heart-label")[0].textContent = button.title;
 }
 
+// The Wishlist stores book IDs in local storage so the saved state survives a refresh.
 function readSavedBookIds() {
   const saved = localStorage.getItem("chapterOneWishlist");
   if (saved === null) {
@@ -19,11 +21,13 @@ function readSavedBookIds() {
   return JSON.parse(saved);
 }
 
+// Check whether this ID already appears in the saved list before drawing its heart.
 function isBookSaved(bookId) {
   const savedIds = readSavedBookIds();
   return savedIds.indexOf(bookId) !== -1;
 }
 
+// Add or remove the book ID, save the updated list, then redraw the heart without replacing the button.
 function toggleBookWishlist(book, button) {
   const savedIds = readSavedBookIds();
   const position = savedIds.indexOf(book.id);

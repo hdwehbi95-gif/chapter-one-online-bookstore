@@ -39,6 +39,7 @@
   <main class="container details-page">
     <a class="details-back" href="shop.html?v=shop-details">&larr; Back to Shop</a>
     <p id="details-message">Choose a book from the Shop to see its details.</p>
+    <!-- The details script fills these fields after finding the book ID in the page address. -->
     <article class="details-card" id="details-card" style="display: none;">
       <div class="details-media">
         <div class="book-cover details-cover" id="details-cover"></div>
@@ -57,6 +58,7 @@
       </div>
     </article>
 
+    <!-- Show this section only after the script builds cards for other books. -->
     <section class="details-related" id="details-related" hidden>
       <div class="section-heading"><h2>You might also like</h2></div>
       <div class="book-grid home-book-grid" id="details-related-books"></div>

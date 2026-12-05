@@ -42,6 +42,7 @@
       <p>Find your next favorite by title, author, or genre.</p>
     </div>
 
+    <!-- These controls filter and sort the displayed books. The result count updates with the list. -->
     <fieldset class="shop-controls" aria-label="Catalogue controls">
       <div>
         <label for="book-genre">Genre</label>
@@ -62,6 +63,7 @@
       </div>
       <p id="shop-results" role="status"></p>
     </fieldset>
+    <!-- The shop script builds the cards here with links, wishlist buttons and cart actions. -->
     <section aria-label="Books">
       <div class="book-grid" id="booksContainer"></div>
       <p id="wishlist-feedback" class="wishlist-feedback" role="status" aria-live="polite"></p>

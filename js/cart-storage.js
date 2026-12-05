@@ -1,3 +1,4 @@
+// Store book IDs and quantities in local storage. Increase the existing quantity instead of adding a duplicate row.
 function addToCart(book) {
   const savedCart = localStorage.getItem("chapterOneCart");
   let cartItems = [];
@@ -23,6 +24,7 @@ function addToCart(book) {
   updateNavCartCount(cartItems);
 }
 
+// Add up the quantities, not the number of rows, so the header badge reflects every copy in the cart.
 function updateNavCartCount(items) {
   const badge = document.getElementById("nav-cart-count");
   if (badge !== null) {
@@ -34,6 +36,7 @@ function updateNavCartCount(items) {
   }
 }
 
+// Restore the header badge from the saved cart whenever a page opens.
 const navSavedCart = localStorage.getItem("chapterOneCart");
 if (navSavedCart !== null) {
   updateNavCartCount(JSON.parse(navSavedCart));
