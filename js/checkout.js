@@ -74,9 +74,8 @@ function placeOrder(event) {
 
 document.getElementById("checkout-form").addEventListener("submit", placeOrder);
 
-// Wait for the JSON catalogue before turning saved cart IDs into titles and totals.
 async function loadCheckout() {
-  const loaded = await loadBooks();
+  const loaded = await loadBooks();  // Load book prices before showing the total.
   if (!loaded) {
     return;
   }

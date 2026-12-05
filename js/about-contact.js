@@ -1,18 +1,16 @@
 
-// Count matching records from the current catalogue instead of hard-coding numbers for the About cards.
 function countBooksByGenre(genre) {
     let count = 0;
     for (let i = 0; i < books.length; i++) {
-        if (books[i].category === genre) {
+        if (books[i].category === genre) {  // Count only books in this genre.
             count = count + 1;
         }
     }
     return count;
 }
 
-// Wait for the JSON data, then fill the total and the three genre counts.
 async function loadAboutStats() {
-  const loaded = await loadBooks();
+  const loaded = await loadBooks();  // Wait for the books before counting.
   if (!loaded) {
     return;
   }

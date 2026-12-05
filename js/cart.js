@@ -54,9 +54,8 @@ function createCartItem(book, cartItem) {
   const controls = document.createElement("div");
   controls.className = "cart-item-controls";
 
-  // Keep minus, the current quantity and plus in one group. The subtotal and Remove button sit below it.
   const quantityControl = document.createElement("div");
-  quantityControl.className = "cart-quantity-control";
+  quantityControl.className = "cart-quantity-control";  // Style minus, quantity and plus as a group.
 
   const decreaseButton = document.createElement("button");
   decreaseButton.className = "cart-quantity-button";
@@ -121,9 +120,8 @@ function renderCart() {
     }
   }
 
-  // Show the empty state when no copies remain. The summary and Checkout link are only useful when there are books.
   emptyMessage.hidden = quantityTotal !== 0;
-  summary.hidden = quantityTotal === 0;
+  summary.hidden = quantityTotal === 0;  // Hide checkout when the cart is empty.
 
   if (quantityTotal === 1) {
     itemCount.textContent = "1 item";
@@ -163,9 +161,8 @@ function removeCartItem(bookId) {
   renderCart();
 }
 
-// Wait for the catalogue so the saved cart IDs can be matched to real titles, covers and prices.
 async function loadCart() {
-  const loaded = await loadBooks();
+  const loaded = await loadBooks();  // Load book info before showing the cart.
   if (!loaded) {
     return;
   }

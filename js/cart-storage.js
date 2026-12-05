@@ -1,43 +1,40 @@
-// Store book IDs and quantities in local storage. Increase the existing quantity instead of adding a duplicate row.
 function addToCart(book) {
-  const savedCart = localStorage.getItem("chapterOneCart");
+  const savedCart = localStorage.getItem("chapterOneCart");  // Read the cart saved in this browser.
   let cartItems = [];
 
   if (savedCart !== null) {
-    cartItems = JSON.parse(savedCart);
+    cartItems = JSON.parse(savedCart);  // Turn the saved text back into a list.
   }
 
   let bookIsInCart = false;
 
   for (let i = 0; i < cartItems.length; i++) {
     if (cartItems[i].bookId === book.id) {
-      cartItems[i].quantity = cartItems[i].quantity + 1;
+      cartItems[i].quantity = cartItems[i].quantity + 1;  // Add one copy to the existing row.
       bookIsInCart = true;
     }
   }
 
   if (!bookIsInCart) {
-    cartItems.push({ bookId: book.id, quantity: 1 });
+    cartItems.push({ bookId: book.id, quantity: 1 });  // Start a new row with one copy.
   }
 
-  localStorage.setItem("chapterOneCart", JSON.stringify(cartItems));
+  localStorage.setItem("chapterOneCart", JSON.stringify(cartItems));  // Save the updated cart as text.
   updateNavCartCount(cartItems);
 }
 
-// Add up the quantities, not the number of rows, so the header badge reflects every copy in the cart.
 function updateNavCartCount(items) {
   const badge = document.getElementById("nav-cart-count");
   if (badge !== null) {
     let quantity = 0;
     for (let i = 0; i < items.length; i++) {
-      quantity = quantity + items[i].quantity;
+      quantity = quantity + items[i].quantity;  // Count every copy in the cart.
     }
-    badge.textContent = quantity;
+    badge.textContent = quantity;  // Show the total in the header.
   }
 }
 
-// Restore the header badge from the saved cart whenever a page opens.
 const navSavedCart = localStorage.getItem("chapterOneCart");
 if (navSavedCart !== null) {
-  updateNavCartCount(JSON.parse(navSavedCart));
+  updateNavCartCount(JSON.parse(navSavedCart));  // Restore the count when the page opens.
 }

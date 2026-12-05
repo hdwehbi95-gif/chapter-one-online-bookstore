@@ -45,13 +45,12 @@ function createWishlistCard(book) {
     removeWishlistBook(book.id);
   });
 
-  // Add the book to Cart first, then remove it from Wishlist and show a confirmation.
   const moveButton = document.createElement("button");
   moveButton.className = "button";
   moveButton.type = "button";
   moveButton.textContent = "Move to Cart";
   moveButton.addEventListener("click", function () {
-    addToCart(book);
+    addToCart(book);  // Add a copy before removing the saved book.
     removeWishlistBook(book.id);
     document.getElementById("wishlist-status").textContent = book.title + " moved to cart.";
   });
@@ -106,9 +105,8 @@ function removeWishlistBook(bookId) {
   renderWishlist();
 }
 
-// Load the catalogue first so saved IDs can be rendered as full book cards.
 async function loadWishlist() {
-  const loaded = await loadBooks();
+  const loaded = await loadBooks();  // Load book info for the saved IDs.
   if (!loaded) {
     return;
   }

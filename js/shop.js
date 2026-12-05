@@ -1,17 +1,15 @@
 let wishlistMessageTimer;
 
-// The cover and title use the same link behavior. Session storage tells Book Details which book to show.
 function createBookDetailsLink(bookId) {
   const link = document.createElement("a");
   link.href = "book-details.html?v=shop-details";
   link.addEventListener("click", function () {
-    sessionStorage.setItem("chapterOneSelectedBook", JSON.stringify(bookId));
+    sessionStorage.setItem("chapterOneSelectedBook", JSON.stringify(bookId));  // Tell Book Details which book to show.
   });
   return link;
 }
 
-// Build the cover, text, Wishlist heart and cart button from one catalogue record.
-function createBookCard(book) {
+function createBookCard(book) {  // Build one shop card from the book data.
   const card = document.createElement("article");
   card.className = "book-card";
 
@@ -39,21 +37,19 @@ function createBookCard(book) {
   price.className = "book-price";
   price.textContent = book.price;
 
-  // Show the saved state on the heart immediately. Clicking it updates the saved IDs and the current button.
   const wishlistButton = document.createElement("button");
   wishlistButton.type = "button";
-  updateWishlistHeart(wishlistButton, book, isBookSaved(book.id));
+  updateWishlistHeart(wishlistButton, book, isBookSaved(book.id));  // Show the right heart when the card opens.
   wishlistButton.addEventListener("click", function () {
     toggleWishlist(book, wishlistButton);
   });
 
-  // Use the shared cart function so repeated clicks increase the quantity for the same book.
   const cartButton = document.createElement("button");
   cartButton.className = "wishlist-toggle cart-toggle";
   cartButton.type = "button";
   cartButton.textContent = "Add to cart";
   cartButton.addEventListener("click", function () {
-    addToCart(book);
+    addToCart(book);  // Add one copy using the shared cart code.
     document.getElementById("cart-feedback").textContent = book.title + " added to cart.";
   });
 
@@ -65,19 +61,17 @@ function createBookCard(book) {
   return card;
 }
 
-// Replace the old cards whenever the search, genre or sort changes so only the current matches appear.
 function renderBooks(bookList) {
   const container = document.getElementById("booksContainer");
-  container.innerHTML = "";
+  container.innerHTML = "";  // Clear old results before showing new ones.
 
   for (let i = 0; i < bookList.length; i++) {
     container.appendChild(createBookCard(bookList[i]));
   }
 }
 
-// Update the saved book and show brief feedback while keeping the current filters and button focus.
 function toggleWishlist(book, button) {
-  const saved = toggleBookWishlist(book, button);
+  const saved = toggleBookWishlist(book, button);  // Save or remove the book and update its heart.
   const feedback = document.getElementById("wishlist-feedback");
 
   if (!saved) {
@@ -86,10 +80,9 @@ function toggleWishlist(book, button) {
     feedback.textContent = book.title + " added to your wishlist.";
   }
 
-  // The timer should only clear its own message. A later click might have already replaced it.
   const feedbackMessage = feedback.textContent;
   setTimeout(function () {
-    if (feedback.textContent === feedbackMessage) {
+    if (feedback.textContent === feedbackMessage) {  // Clear only the message this timer started with.
       feedback.textContent = "";
     }
   }, 2000);
@@ -101,9 +94,8 @@ const genreSelect = document.getElementById("book-genre");
 const sortSelect = document.getElementById("book-sort");
 const resultsMessage = document.getElementById("shop-results");
 
-// Compare neighboring titles and swap them when they are out of order. Only the filtered list is rearranged.
 function sortByTitle(bookList, sortOrder) {
-  if (sortOrder === "") {
+  if (sortOrder === "") {  // Keep the original order by default.
     return;
   }
 
@@ -114,7 +106,7 @@ function sortByTitle(bookList, sortOrder) {
 
       if ((sortOrder === "title-asc" && firstTitle > secondTitle) ||
           (sortOrder === "title-desc" && firstTitle < secondTitle)) {
-        const firstBook = bookList[j];
+        const firstBook = bookList[j];  // Keep the first book while swapping the pair.
         bookList[j] = bookList[j + 1];
         bookList[j + 1] = firstBook;
       }
@@ -122,9 +114,8 @@ function sortByTitle(bookList, sortOrder) {
   }
 }
 
-// Match the search against title or author, then require the selected genre when one is set.
 function updateCatalogue() {
-  const searchText = searchInput.value.trim().toLowerCase();
+  const searchText = searchInput.value.trim().toLowerCase();  // Ignore extra spaces and letter case.
   const selectedGenre = genreSelect.value;
   const matchingBooks = [];
 
@@ -132,18 +123,17 @@ function updateCatalogue() {
     const book = books[i];
     const titleMatches = book.title.toLowerCase().indexOf(searchText) !== -1;
     const authorMatches = book.author.toLowerCase().indexOf(searchText) !== -1;
-    const genreMatches = selectedGenre === "" || book.category === selectedGenre;
+    const genreMatches = selectedGenre === "" || book.category === selectedGenre;  // Allow any genre if none is selected.
 
-    if ((titleMatches || authorMatches) && genreMatches) {
+    if ((titleMatches || authorMatches) && genreMatches) {  // Keep books that pass both filters.
       matchingBooks.push(book);
     }
   }
 
-  sortByTitle(matchingBooks, sortSelect.value);
+  sortByTitle(matchingBooks, sortSelect.value);  // Sort only the books that matched.
   renderBooks(matchingBooks);
 
-  // Use the final number of matching books for the status text, including the selected genre when applicable.
-  if (selectedGenre !== "") {
+  if (selectedGenre !== "") {  // Include the selected genre in the count.
     if (matchingBooks.length === 1) {
       resultsMessage.textContent = "1 book in " + selectedGenre;
     } else {
@@ -158,17 +148,16 @@ function updateCatalogue() {
   }
 }
 
-// Wait for the catalogue before filtering. Restore a search sent from another page once and then clear the handoff value.
 async function loadShopCatalogue() {
-  const loaded = await loadBooks();
+  const loaded = await loadBooks();  // Wait for book data before filtering.
   if (!loaded) {
     return;
   }
 
   const headerSearchText = sessionStorage.getItem("chapterOneSearch");
   if (headerSearchText !== null) {
-    searchInput.value = headerSearchText;
-    sessionStorage.setItem("chapterOneSearch", "");
+    searchInput.value = headerSearchText;  // Use the search from the previous page.
+    sessionStorage.setItem("chapterOneSearch", "");  // Clear it so a later visit starts fresh.
   }
 
   if (searchInput.value.trim() !== "") {
@@ -181,9 +170,8 @@ async function loadShopCatalogue() {
   updateCatalogue();
 }
 
-// On Shop, submitting the header form updates the current results instead of opening another copy of the page.
 document.getElementById("header-search-form").addEventListener("submit", function (event) {
-  event.preventDefault();
+  event.preventDefault();  // Stay on Shop when Search is submitted.
   updateCatalogue();
 });
 

@@ -1,24 +1,20 @@
-// Give each page the same cover rendering. The book data supplies the image, title and author.
 function showBookCover(container, book) {
   container.textContent = "";
 
-  if (book.image) {
+  if (book.image) {  // Use a cover image if there is one.
     const image = document.createElement("img");
     image.className = "book-cover-image";
-    // Flat covers get a CSS spine. An angled photo already shows the spine, so it uses the basic image style.
-    if (!book.angledCover) {
+    if (!book.angledCover) {  // Add a spine to flat covers.
       image.className = "book-cover-image book-with-spine";
     }
     image.alt = book.title + " cover";
-    // If the image fails to load, leave the book title in the cover area so the card still makes sense.
     image.addEventListener("error", function () {
-      container.textContent = book.title;
+      container.textContent = book.title;  // Show the title if the image fails.
     });
     image.src = book.image;
     container.appendChild(image);
   } else {
-    // Build a simple title-and-author jacket for records that have no image path.
-    const jacket = document.createElement("div");
+    const jacket = document.createElement("div");  // Make a text cover when there is no image.
     jacket.className = "sample-jacket book-with-spine " + book.coverClass;
     const title = document.createElement("p");
     title.textContent = book.title;

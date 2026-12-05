@@ -1,66 +1,57 @@
-// All pages use the same header IDs so one script can control the search bar.
-const headerSearchForm = document.getElementById("header-search-form");
+const headerSearchForm = document.getElementById("header-search-form");  // Get the search form used on each page.
 const headerSearchInput = document.getElementById("book-search");
 const headerSearchToggle = document.getElementById("header-search-toggle");
 const headerSearchIcon = document.getElementById("header-search-icon");
 const headerSearchSubmit = document.getElementById("header-search-submit");
 
-// Show the search pill and hide the icon. CSS keeps the icon's space so the nav links stay put.
 function openHeaderSearch() {
-  headerSearchForm.classList.add("search-open");
-  headerSearchToggle.classList.add("search-toggle-hidden");
+  headerSearchForm.classList.add("search-open");  // Show the search bar.
+  headerSearchToggle.classList.add("search-toggle-hidden");  // Hide the icon and keep its space.
 }
 
-// Hide the bar but keep the typed text available if the reader opens it again.
 function closeHeaderSearch() {
-  headerSearchForm.classList.remove("search-open");
+  headerSearchForm.classList.remove("search-open");  // Close the bar and keep the typed text.
   headerSearchToggle.classList.remove("search-toggle-hidden");
 }
 
-// Treat the icon, field and submit button as part of search so clicks inside the control leave it open.
-function isHeaderSearchTarget(target) {
+function isHeaderSearchTarget(target) {  // Check whether an element is part of search.
   return target === headerSearchToggle || target === headerSearchIcon || target === headerSearchForm ||
     target === headerSearchInput || target === headerSearchSubmit;
 }
 
-// Open the field and move keyboard focus to it so the reader can start typing immediately.
 headerSearchToggle.addEventListener("click", function () {
   if (headerSearchForm.classList.contains("search-open")) {
     closeHeaderSearch();
   } else {
     openHeaderSearch();
-    headerSearchInput.focus();
+    headerSearchInput.focus();  // Let the reader start typing right away.
   }
 });
 
-// Escape closes search and returns focus to the magnifier if focus was inside the search control.
 document.addEventListener("keydown", function (event) {
-  if (event.key === "Escape" && headerSearchForm.classList.contains("search-open")) {
+  if (event.key === "Escape" && headerSearchForm.classList.contains("search-open")) {  // Close search when Escape is pressed.
     const focusSearch = isHeaderSearchTarget(document.activeElement);
     closeHeaderSearch();
     if (focusSearch) {
-      headerSearchToggle.focus();
+      headerSearchToggle.focus();  // Return keyboard focus to the icon.
     }
   }
 });
 
-// Close on an outside click, even when there is text. The close function preserves the entered term.
 document.addEventListener("click", function (event) {
-  if (!isHeaderSearchTarget(event.target)) {
+  if (!isHeaderSearchTarget(event.target)) {  // Close when someone clicks outside.
     closeHeaderSearch();
   }
 });
 
-// Leaving an empty search by keyboard closes it. A typed term remains visible when focus moves.
 document.addEventListener("focusin", function (event) {
-  if (!isHeaderSearchTarget(event.target) && headerSearchInput.value.trim() === "") {
+  if (!isHeaderSearchTarget(event.target) && headerSearchInput.value.trim() === "") {  // Close an empty search when focus leaves.
     closeHeaderSearch();
   }
 });
 
-// Save the term for Shop when submitting from another page. Shop has its own submit handler for live results.
 headerSearchForm.addEventListener("submit", function () {
   if (document.getElementById("booksContainer") === null) {
-    sessionStorage.setItem("chapterOneSearch", headerSearchInput.value.trim());
+    sessionStorage.setItem("chapterOneSearch", headerSearchInput.value.trim());  // Keep the search text for the Shop page.
   }
 });

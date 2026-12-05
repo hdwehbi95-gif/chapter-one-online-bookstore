@@ -1,8 +1,6 @@
-// Read the book ID left by a Home, Shop or related-book link in this browser tab.
-const selectedBookValue = sessionStorage.getItem("chapterOneSelectedBook");
+const selectedBookValue = sessionStorage.getItem("chapterOneSelectedBook");  // Read the ID saved by the book link.
 
-// Use a smaller clickable book card for recommendations. Opening it stores that book's ID.
-function createRelatedBookCard(book) {
+function createRelatedBookCard(book) {  // Build a link to another book.
   const card = document.createElement("article");
   card.className = "book-card";
   const link = document.createElement("a");
@@ -28,23 +26,21 @@ function createRelatedBookCard(book) {
   return card;
 }
 
-// Take up to three other books from the same genre first, then fill any remaining spots with other genres.
 function showRelatedBooks(selectedBook) {
   const list = document.getElementById("details-related-books");
   const relatedBooks = [];
 
-  // Check the catalogue in its original order. The current book is skipped in both passes.
   for (let i = 0; i < books.length && relatedBooks.length < 3; i++) {
     const book = books[i];
     if (book.id !== selectedBook.id && book.category === selectedBook.category) {
-      relatedBooks.push(book);
+      relatedBooks.push(book);  // Pick books in the same genre first.
     }
   }
 
   for (let i = 0; i < books.length && relatedBooks.length < 3; i++) {
     const book = books[i];
     if (book.id !== selectedBook.id && book.category !== selectedBook.category) {
-      relatedBooks.push(book);
+      relatedBooks.push(book);  // Fill open spots with books from other genres.
     }
   }
 
@@ -55,9 +51,8 @@ function showRelatedBooks(selectedBook) {
   document.getElementById("details-related").hidden = relatedBooks.length === 0;
 }
 
-// Wait for the catalogue, find the selected record and fill the page. Leave the default message visible if no book matches.
 async function loadBookDetails() {
-  const loaded = await loadBooks();
+  const loaded = await loadBooks();  // Wait for the catalogue before looking up the book.
   if (!loaded) {
     return;
   }
@@ -75,20 +70,18 @@ async function loadBookDetails() {
         document.getElementById("details-author").textContent = "By " + book.author;
         document.getElementById("details-price").textContent = book.price;
         document.getElementById("details-description").textContent = book.description;
-        // Reuse the Shop heart so both pages read and write the same Wishlist.
         const heart = document.getElementById("details-wishlist");
-        updateWishlistHeart(heart, book, isBookSaved(book.id));
+        updateWishlistHeart(heart, book, isBookSaved(book.id));  // Show whether this book is already saved.
         heart.addEventListener("click", function () {
-          const saved = toggleBookWishlist(book, heart);
+          const saved = toggleBookWishlist(book, heart);  // Add or remove this book from the wishlist.
           if (saved) {
             document.getElementById("details-cart-feedback").textContent = book.title + " added to your wishlist.";
           } else {
             document.getElementById("details-cart-feedback").textContent = book.title + " removed from your wishlist.";
           }
         });
-        // Add a copy through the shared cart function and show a short confirmation beside the purchase controls.
         document.getElementById("details-add-to-cart").addEventListener("click", function () {
-          addToCart(book);
+          addToCart(book);  // Add one copy to the cart.
           document.getElementById("details-cart-feedback").textContent = book.title + " added to cart.";
         });
         document.getElementById("details-message").style.display = "none";

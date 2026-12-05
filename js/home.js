@@ -1,13 +1,11 @@
-// Build one clickable card from a book object. Featured and New Arrivals reuse the same card layout.
-function createHomeBookCard(book, isNewArrival) {
+function createHomeBookCard(book, isNewArrival) {  // Build a clickable card for either section.
   const card = document.createElement("article");
   card.className = "book-card";
 
   const link = document.createElement("a");
   link.href = "book-details.html?v=shop-details";
-  // Store the book ID for this tab so Book Details can find the selected record after navigation.
   link.addEventListener("click", function () {
-    sessionStorage.setItem("chapterOneSelectedBook", JSON.stringify(book.id));
+    sessionStorage.setItem("chapterOneSelectedBook", JSON.stringify(book.id));  // Save the ID for Book Details.
   });
 
   const cover = document.createElement("div");
@@ -29,8 +27,7 @@ function createHomeBookCard(book, isNewArrival) {
   info.append(title, author, price);
 
   link.append(cover, info);
-  // Only the New Arrivals section adds a New badge to the cover.
-  if (isNewArrival) {
+  if (isNewArrival) {  // Add the New badge only for arrivals.
     const badge = document.createElement("span");
     badge.className = "home-new-badge";
     badge.textContent = "New";
@@ -41,8 +38,7 @@ function createHomeBookCard(book, isNewArrival) {
   return card;
 }
 
-// Look up the chosen IDs in the catalogue and render in the order set for this section.
-function renderHomeBooks(containerId, bookIds, isNewArrival) {
+function renderHomeBooks(containerId, bookIds, isNewArrival) {  // Show the chosen books in ID list order.
   const container = document.getElementById(containerId);
 
   for (let i = 0; i < bookIds.length; i++) {
@@ -54,9 +50,8 @@ function renderHomeBooks(containerId, bookIds, isNewArrival) {
   }
 }
 
-// Wait for books.json before rendering. Keep the section lists as IDs so the catalogue stays the source of book information.
 async function loadHomeCatalogue() {
-  const loaded = await loadBooks();
+  const loaded = await loadBooks();  // Wait for the JSON file before making cards.
   if (!loaded) {
     return;
   }
