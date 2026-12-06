@@ -50,8 +50,15 @@ document.addEventListener("focusin", function (event) {
   }
 });
 
-headerSearchForm.addEventListener("submit", function () {
+headerSearchForm.addEventListener("submit", function (event) {
+  const searchText = headerSearchInput.value.trim();
+  if (searchText === "") {
+    event.preventDefault();  // Stay on this page if the search is blank.
+    headerSearchInput.focus();
+    return;
+  }
+
   if (document.getElementById("booksContainer") === null) {
-    sessionStorage.setItem("chapterOneSearch", headerSearchInput.value.trim());  // Keep the search text for the Shop page.
+    sessionStorage.setItem("chapterOneSearch", searchText);  // Keep the search text for the Shop page.
   }
 });

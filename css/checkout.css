@@ -100,8 +100,15 @@
 }
 
 .checkout-back {
-  color: #a70b46;
-  font-weight: bold;
+  width: 100%;
+  color: #17123b;
+  background-color: #fff7e8;
+  border-color: #17123b;
+}
+
+.checkout-back:hover,
+.checkout-back:focus {
+  background-color: #ffd23f;
 }
 
 .checkout-empty {

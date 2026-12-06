@@ -171,6 +171,10 @@ async function loadShopCatalogue() {
 }
 
 document.getElementById("header-search-form").addEventListener("submit", function (event) {
+  if (event.defaultPrevented) {
+    return;  // The header already blocked an empty search.
+  }
+
   event.preventDefault();  // Stay on Shop when Search is submitted.
   updateCatalogue();
 });
