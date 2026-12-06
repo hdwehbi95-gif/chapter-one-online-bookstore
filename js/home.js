@@ -38,15 +38,23 @@ function createHomeBookCard(book, isNewArrival) {  // Build a clickable card for
   return card;
 }
 
-function renderHomeBooks(containerId, bookIds, isNewArrival) {  // Show the chosen books in ID list order.
-  const container = document.getElementById(containerId);
+function renderFeaturedBooks() {
+  const container = document.getElementById("featured-books");
+  const choices = books.slice(0, -4);  // Save the four newest books for New Arrivals.
 
-  for (let i = 0; i < bookIds.length; i++) {
-    for (let j = 0; j < books.length; j++) {
-      if (books[j].id === bookIds[i]) {
-        container.appendChild(createHomeBookCard(books[j], isNewArrival));
-      }
-    }
+  for (let i = 0; i < 4 && choices.length > 0; i++) {
+    const index = Math.floor(Math.random() * choices.length);  // Pick a random spot in the list.
+    container.appendChild(createHomeBookCard(choices[index], false));
+    choices.splice(index, 1);  // Remove this choice so it cannot appear twice.
+  }
+}
+
+function renderNewArrivals() {
+  const container = document.getElementById("new-arrivals");
+
+  // Add new books at the end of books.json so the last entry is the newest.
+  for (let i = books.length - 1; i >= 0 && i >= books.length - 4; i--) {
+    container.appendChild(createHomeBookCard(books[i], true));
   }
 }
 
@@ -56,8 +64,8 @@ async function loadHomeCatalogue() {
     return;
   }
 
-  renderHomeBooks("featured-books", [3, 9, 12, 4], false);
-  renderHomeBooks("new-arrivals", [14, 15, 16, 13], true);
+  renderFeaturedBooks();
+  renderNewArrivals();
 }
 
 loadHomeCatalogue();
